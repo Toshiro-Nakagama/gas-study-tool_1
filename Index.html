@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高圧ガス販売主任者試験｜法令反復学習マスター</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* カードフリップ用3Dトランジション */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    /* カスタムスクロールバー */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- トースト通知 -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- モーダル（確認ダイアログ・インポート/リセット用：alert/confirm不使用） -->
+  <div id="modal-backdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div id="modal-box" class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6 transform transition-all">
+      <div class="flex items-start justify-between mb-3">
+        <h3 id="modal-title" class="text-lg font-bold text-slate-900">確認</h3>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="text-sm text-slate-600 mb-5 leading-relaxed"></div>
+      <div id="modal-actions" class="flex justify-end gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ヘッダーナビゲーション -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">高圧ガス販売主任者試験 学習ツール</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 truncate">第一種・第二種販売共通｜高圧ガス保安法（法令）</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- URLコピーボタン -->
+        <button id="copy-url-btn" onclick="copyToolUrl()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 rounded-xl transition-colors cursor-pointer" title="この学習ツールのURLをクリップボードにコピー">
+          <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+          </svg>
+          <span class="hidden sm:inline">ツールのURLをコピー</span>
+          <span class="sm:hidden">URLコピー</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- サブタブナビ -->
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex gap-1 sm:gap-2 overflow-x-auto border-t border-slate-100 bg-slate-50/60">
+      <button onclick="switchTab('dashboard')" id="tab-dashboard" class="nav-tab px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-brand-600 text-brand-600 whitespace-nowrap transition-colors">
+        進捗ダッシュボード
+      </button>
+      <button onclick="switchTab('study')" id="tab-study" class="nav-tab px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition-colors">
+        反復演習モード
+      </button>
+      <button onclick="switchTab('reference')" id="tab-reference" class="nav-tab px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition-colors">
+        重要基準・数値まとめ
+      </button>
+      <button onclick="switchTab('list')" id="tab-list" class="nav-tab px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition-colors">
+        全問題一覧・習得状況
+      </button>
+    </nav>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ==================== 1. ダッシュボードビュー ==================== -->
+    <section id="view-dashboard" class="space-y-6">
+      <!-- ウェルカム＆クイックスタート -->
+      <div class="bg-gradient-to-r from-brand-700 to-brand-600 rounded-2xl p-5 sm:p-7 text-white shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-xs font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+            進捗データはブラウザに自動保存されます
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight">高圧ガス保安法 合格反復トレーニング</h2>
+          <p class="text-xs sm:text-sm text-brand-100 max-w-2xl leading-relaxed">
+            ①総則・定義・適用除外 と ②製造・貯蔵（容器置場・貯蔵量換算・検査制度）の全32問を収録。四択・一問一答・フラッシュカードで繰り返し定着させましょう。
+          </p>
+        </div>
+        <div class="flex flex-wrap sm:flex-nowrap gap-2.5 shrink-0">
+          <button onclick="startStudySession('weak', 'all', 'quiz')" class="w-full sm:w-auto px-4 py-3 bg-white text-brand-700 hover:bg-brand-50 font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            苦手・未習得を復習
+          </button>
+          <button onclick="startStudySession('all', 'all', 'quiz')" class="w-full sm:w-auto px-4 py-3 bg-brand-900/50 hover:bg-brand-900/70 text-white border border-white/25 font-semibold text-xs sm:text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            全問演習スタート
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI サマリーカード 4枚 -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-slate-500">総合習得率</span>
+            <span class="p-1.5 rounded-lg bg-emerald-50 text-emerald-600">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span id="kpi-mastery-rate" class="text-2xl sm:text-3xl font-bold text-slate-900">0%</span>
+            <span id="kpi-mastery-count" class="text-xs text-slate-500">(0 / 32問)</span>
+          </div>
+          <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
+            <div id="kpi-mastery-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-slate-500">累計正答率</span>
+            <span class="p-1.5 rounded-lg bg-brand-50 text-brand-600">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
+            </span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span id="kpi-accuracy-rate" class="text-2xl sm:text-3xl font-bold text-slate-900">0%</span>
+            <span id="kpi-total-answers" class="text-xs text-slate-500">(全0回答)</span>
+          </div>
+          <p id="kpi-accuracy-sub" class="text-[11px] text-slate-400 mt-3">合格ライン目安：60%以上</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-slate-500">要復習（苦手）問題</span>
+            <span class="p-1.5 rounded-lg bg-amber-50 text-amber-600">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            </span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span id="kpi-review-count" class="text-2xl sm:text-3xl font-bold text-amber-600">0問</span>
+            <span id="kpi-unlearned-count" class="text-xs text-slate-500">未学習 32問</span>
+          </div>
+          <button onclick="startStudySession('review', 'all', 'quiz')" class="mt-2.5 text-xs font-semibold text-brand-600 hover:text-brand-700 inline-flex items-center gap-0.5 cursor-pointer">
+            要復習のみ集中演習 →
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-slate-500">学習継続状況</span>
+            <span class="p-1.5 rounded-lg bg-purple-50 text-purple-600">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
+            </span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span id="kpi-streak-days" class="text-2xl sm:text-3xl font-bold text-slate-900">0日</span>
+            <span class="text-xs text-slate-500">連続学習</span>
+          </div>
+          <p id="kpi-last-studied" class="text-[11px] text-slate-400 mt-3 truncate">最終学習：まだ記録がありません</p>
+        </div>
+      </div>
+
+      <!-- 分野別進捗＆直近の学習ログ（2カラム） -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 左7カラム：分野別達成率と直接演習ランチャー -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">分野・トピック別 進捗状況</h3>
+              <p class="text-xs text-slate-500">各トピックをクリックすると、その分野に絞って反復演習を開始できます</p>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] text-slate-500">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-500"></span>習得済</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-amber-400"></span>要復習</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-slate-200"></span>未学習</span>
+            </div>
+          </div>
+
+          <div id="topic-progress-list" class="space-y-4">
+            <!-- JSで動的描画 -->
+          </div>
+        </div>
+
+        <!-- 右5カラム：直近の学習履歴ログ & データ管理 -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <!-- 直近の学習ログ -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs flex-1 flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-base font-bold text-slate-900">学習履歴ログ（最新15件）</h3>
+              <span class="text-xs text-slate-400">自動記録</span>
+            </div>
+            <div id="activity-log-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1 flex-1">
+              <!-- JSで動的描画 -->
+            </div>
+          </div>
+
+          <!-- 学習データのバックアップ・管理パネル -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-3">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+              進捗ログの保存・バックアップ管理
+            </h3>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              進捗は自動保存されますが、別ブラウザへの移行やバックアップ用にJSONファイルとして書き出し・復元が可能です。
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button onclick="exportProgressData()" class="px-3 py-2 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition-colors cursor-pointer">
+                進捗をJSON保存
+              </button>
+              <label class="px-3 py-2 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition-colors cursor-pointer">
+                JSONから復元
+                <input type="file" accept=".json" onchange="importProgressData(event)" class="hidden" />
+              </label>
+              <button onclick="confirmResetProgress()" class="px-3 py-2 text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl transition-colors cursor-pointer ml-auto">
+                進捗リセット
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 反復演習ビュー ==================== -->
+    <section id="view-study" class="hidden space-y-5">
+      <!-- 演習コントロールバー -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- 出題対象フィルタ -->
+          <select id="study-filter-status" onchange="rebuildStudyQueue()" class="px-3 py-2 text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="all">出題対象：全問題 (32問)</option>
+            <option value="weak">出題対象：苦手・未習得のみ</option>
+            <option value="review">出題対象：要復習のみ</option>
+            <option value="unlearned">出題対象：未学習のみ</option>
+            <option value="mastered">出題対象：習得済みのみ</option>
+          </select>
+
+          <!-- 分野フィルタ -->
+          <select id="study-filter-topic" onchange="rebuildStudyQueue()" class="px-3 py-2 text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 max-w-xs">
+            <option value="all">分野：すべての出題範囲</option>
+            <option value="purpose">①-1 法の目的（第1条）</option>
+            <option value="definition">①-2 高圧ガスの定義（圧力・温度基準）</option>
+            <option value="exemption">①-3 適用除外となる高圧ガス・設備</option>
+            <option value="classification">①-4 ガスの区分（可燃性・毒性・特殊・一種/二種）</option>
+            <option value="manufacturing">②-1 製造の許可と届出（第一種・第二種製造者）</option>
+            <option value="storage_type">②-2 貯蔵の区分と手続き（貯蔵所・0.15m³基準）</option>
+            <option value="storage_method">②-3 貯蔵の方法・容器置場・貯蔵量換算</option>
+            <option value="inspection">②-4 完成検査・保安検査の制度概要</option>
+          </select>
+
+          <!-- シャッフルボタン -->
+          <button onclick="shuffleStudyQueue()" class="px-3 py-2 text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition-colors inline-flex items-center gap-1 cursor-pointer" title="出題順をシャッフル">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            シャッフル
+          </button>
+        </div>
+
+        <!-- 学習スタイル切替（四択クイズ / 一問一答 / フラッシュカード） -->
+        <div class="inline-flex p-1 bg-slate-100 rounded-xl self-start lg:self-auto">
+          <button onclick="setStudyMode('quiz')" id="mode-btn-quiz" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-brand-700 shadow-2xs transition-all cursor-pointer">
+            四択問題
+          </button>
+          <button onclick="setStudyMode('ox')" id="mode-btn-ox" class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+            一問一答（○×）
+          </button>
+          <button onclick="setStudyMode('flashcard')" id="mode-btn-flashcard" class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+            暗記カード
+          </button>
+        </div>
+      </div>
+
+      <!-- 問題カードコンテナ -->
+      <div id="study-arena" class="max-w-3xl mx-auto">
+        <!-- JSで動的描画 -->
+      </div>
+    </section>
+
+    <!-- ==================== 3. 重要基準・数値まとめビュー ==================== -->
+    <section id="view-reference" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs">
+        <h2 class="text-lg font-bold text-slate-900 mb-1">試験直前チェック！高圧ガス保安法 重要数値・区分一覧</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mb-6">販売主任者試験の「法令」で頻出する定義・圧力・貯蔵量・換算基準を整理しました。</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- カード1：高圧ガスの定義 -->
+          <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-2.5">
+            <span class="inline-block px-2.5 py-0.5 text-xs font-bold bg-brand-100 text-brand-700 rounded-md">① 総則・定義（法第2条）</span>
+            <h3 class="font-bold text-slate-900 text-sm">高圧ガスの4つの定義（ゲージ圧力）</h3>
+            <ul class="text-xs text-slate-700 space-y-2 leading-relaxed">
+              <li class="p-2 bg-white rounded-lg border border-slate-200/70">
+                <strong class="text-brand-700">1. 圧縮ガス（アセチレン除く）：</strong><br>
+                常用の温度で圧力 <strong>1MPa以上</strong>、または温度 <strong>35℃</strong> で圧力 <strong>1MPa以上</strong>
+              </li>
+              <li class="p-2 bg-white rounded-lg border border-slate-200/70">
+                <strong class="text-brand-700">2. 圧縮アセチレンガス：</strong><br>
+                常用の温度で圧力 <strong>0.2MPa以上</strong>、または温度 <strong>15℃</strong> で圧力 <strong>0MPa超</strong>（大気圧を超えるもの）
+              </li>
+              <li class="p-2 bg-white rounded-lg border border-slate-200/70">
+                <strong class="text-brand-700">3. 液化ガス：</strong><br>
+                常用の温度で圧力 <strong>0.2MPa以上</strong>、または圧力 <strong>0.2MPa</strong> となる場合の温度が <strong>35℃以下</strong>
+              </li>
+              <li class="p-2 bg-white rounded-lg border border-slate-200/70">
+                <strong class="text-brand-700">4. 液化シアン化水素・液化ブロムメチル・液化酸化エチレン：</strong><br>
+                温度 <strong>35℃</strong> で圧力 <strong>0MPa超</strong> のもの
+              </li>
+            </ul>
+          </div>
+
+          <!-- カード2：ガスの区分 -->
+          <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-2.5">
+            <span class="inline-block px-2.5 py-0.5 text-xs font-bold bg-brand-100 text-brand-700 rounded-md">① ガスの区分</span>
+            <h3 class="font-bold text-slate-900 text-sm">第一種ガス・第二種ガス・特殊高圧ガス</h3>
+            <div class="text-xs text-slate-700 space-y-2 leading-relaxed">
+              <div class="p-2.5 bg-white rounded-lg border border-slate-200/70">
+                <strong class="text-emerald-700">第一種ガス（不活性ガス等・許可基準が緩和）：</strong><br>
+                ヘリウム、ネオン、アルゴン、クリプトン、キセノン、ラドン、窒素、二酸化炭素、フルオロカーボン（可燃性除く）、空気
+              </div>
+              <div class="p-2.5 bg-white rounded-lg border border-slate-200/70">
+                <strong class="text-amber-700">第二種ガス：</strong><br>
+                第一種ガス以外のすべてのガス（LPガス、酸素、水素、アンモニア、塩素など）
+              </div>
+              <div class="p-2.5 bg-white rounded-lg border border-slate-200/70">
+                <strong class="text-rose-700">特殊高圧ガス（7種類）：</strong><br>
+                アルシン、ジシラン、ジボラン、セレン化水素、ホスフィン、モノゲルマン、モノシラン
+              </div>
+            </div>
+          </div>
+
+          <!-- カード3：製造と貯蔵の許可・届出 -->
+          <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-2.5">
+            <span class="inline-block px-2.5 py-0.5 text-xs font-bold bg-indigo-100 text-indigo-700 rounded-md">② 製造・貯蔵の区分</span>
+            <h3 class="font-bold text-slate-900 text-sm">第一種・第二種の境界（許可 vs 届出）</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left bg-white rounded-lg overflow-hidden border border-slate-200">
+                <thead class="bg-slate-100 text-slate-700">
+                  <tr>
+                    <th class="p-2 border-b">区分</th>
+                    <th class="p-2 border-b">手続き</th>
+                    <th class="p-2 border-b">第二種ガス</th>
+                    <th class="p-2 border-b">第一種ガス</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr>
+                    <td class="p-2 font-semibold">第一種製造者</td>
+                    <td class="p-2 text-rose-600 font-bold">許可</td>
+                    <td class="p-2">100m³/日 以上</td>
+                    <td class="p-2">300m³/日 以上</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-semibold">第二種製造者</td>
+                    <td class="p-2 text-brand-600 font-bold">届出</td>
+                    <td class="p-2">100m³/日 未満</td>
+                    <td class="p-2">300m³/日 未満</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-semibold">第一種貯蔵所</td>
+                    <td class="p-2 text-rose-600 font-bold">許可</td>
+                    <td class="p-2">300m³ 以上</td>
+                    <td class="p-2">1,000m³ 以上</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-semibold">第二種貯蔵所</td>
+                    <td class="p-2 text-brand-600 font-bold">届出</td>
+                    <td class="p-2">300m³ 未満<br><span class="text-[10px] text-slate-400">(※0.15m³超)</span></td>
+                    <td class="p-2">1,000m³ 未満<br><span class="text-[10px] text-slate-400">(※0.15m³超)</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-[11px] text-slate-500">※貯蔵の基準適用：<strong>0.15m³</strong>（液化ガスは<strong>1.5kg</strong>）を超える貯蔵量から技術上の基準が適用されます。</p>
+          </div>
+
+          <!-- カード4：貯蔵量換算・容器置場 -->
+          <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-2.5">
+            <span class="inline-block px-2.5 py-0.5 text-xs font-bold bg-indigo-100 text-indigo-700 rounded-md">② 容器置場・換算・検査</span>
+            <h3 class="font-bold text-slate-900 text-sm">貯蔵量換算式と容器置場の重要ルール</h3>
+            <ul class="text-xs text-slate-700 space-y-2 leading-relaxed">
+              <li class="p-2 bg-white rounded-lg border border-slate-200/70">
+                <strong class="text-indigo-700">貯蔵量の体積換算（液化ガス）：</strong><br>
+                質量 <strong>10kg ＝ 1m³</strong> として換算（例：3,000kg ＝ 300m³ で第一種貯蔵所）
+              </li>
+              <li class="p-2 bg-white rounded-lg border border-slate-200/70">
+                <strong class="text-indigo-700">温度保持基準：</strong><br>
+                充填容器・残ガス容器は常に <strong>40℃以下</strong> に保つ（直射日光遮蔽など）。
+              </li>
+              <li class="p-2 bg-white rounded-lg border border-slate-200/70">
+                <strong class="text-indigo-700">区分管理と転倒防止：</strong><br>
+                充填容器と残ガス容器はそれぞれ<strong>区分して置く</strong>。内容積 <strong>5L超</strong> の容器には転落・転倒・衝撃防止措置を講ずる。
+              </li>
+              <li class="p-2 bg-white rounded-lg border border-slate-200/70">
+                <strong class="text-indigo-700">完成検査・保安検査：</strong><br>
+                第一種製造者・第一種貯蔵所の設置・変更工事後は<strong>完成検査</strong>合格後に使用可能（都道府県知事等・KHK・指定完成検査機関が実施）。
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 全問題一覧ビュー ==================== -->
+    <section id="view-list" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">収録問題一覧＆習得ステータス管理（全32問）</h2>
+          <p class="text-xs text-slate-500">問題をクリックすると、その問題から直接演習画面を開けます。</p>
+        </div>
+        <div class="flex gap-2">
+          <select id="list-filter-status" onchange="renderQuestionList()" class="px-3 py-1.5 text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl text-slate-700">
+            <option value="all">すべて表示</option>
+            <option value="unlearned">未学習</option>
+            <option value="review">要復習</option>
+            <option value="mastered">習得済み</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="question-list-container" class="space-y-2.5">
+        <!-- JSで動的描画 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- フッター -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <span>高圧ガス販売主任者試験（第一種・第二種販売）法令分野 反復学習システム</span>
+      <span>学習進捗はブラウザのローカルストレージに自動保存されます</span>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 出題データベース（高圧ガス保安法：総則・定義・適用除外・製造・貯蔵）
+    // =========================================================================
+    const TOPICS = [
+      { id: 'purpose', category: '① 総則・定義・適用除外', name: '法の目的（第1条）' },
+      { id: 'definition', category: '① 総則・定義・適用除外', name: '高圧ガスの定義（圧力・温度基準）' },
+      { id: 'exemption', category: '① 総則・定義・適用除外', name: '適用除外となる高圧ガス・設備' },
+      { id: 'classification', category: '① 総則・定義・適用除外', name: 'ガスの区分（可燃性・毒性・特殊・一種/二種）' },
+      { id: 'manufacturing', category: '② 製造・貯蔵', name: '製造の許可と届出（第一種・第二種製造者）' },
+      { id: 'storage_type', category: '② 製造・貯蔵', name: '貯蔵の区分と手続き（貯蔵所・0.15m³基準）' },
+      { id: 'storage_method', category: '② 製造・貯蔵', name: '貯蔵の方法・容器置場・貯蔵量換算' },
+      { id: 'inspection', category: '② 製造・貯蔵', name: '完成検査・保安検査の制度概要' },
+    ];
+
+    const QUESTIONS = [
+      // --- ①-1 法の目的（第1条） ---
+      {
+        id: 'Q01',
+        topic: 'purpose',
+        question: '高圧ガス保安法第1条に規定されている「法の目的」として、最も適切な記述はどれか。',
+        choices: [
+          '高圧ガスによる災害を防止するため、高圧ガスの製造、貯蔵、販売、移動その他の取扱及び消費並びに容器の製造及び取扱を規制するとともに、民間事業者及び高圧ガス保安協会による高圧ガスの保安に関する自主的な活動を促進し、もって公共の安全を確保することを目的とする。',
+          '高圧ガスの取引価格の適正化および安定供給を確保するため、販売事業者の登録や料金規制を行い、もって消費者の経済的利益を保護することを目的とする。',
+          '高圧ガス設備の輸出入を促進し、産業の国際競争力を高めるため、製造施設の技術基準を統一することを目的とする。',
+          '高圧ガスによる大気汚染や地球温暖化を防止するため、可燃性ガスおよび特定不活性ガスの使用量を段階的に削減することを目的とする。'
+        ],
+        answerIndex: 0,
+        oxStatement: '高圧ガス保安法第1条の目的には、高圧ガスの製造・貯蔵・販売等の規制だけでなく、民間事業者や高圧ガス保安協会による「自主的な保安活動の促進」が含まれている。',
+        oxAnswer: true,
+        keyPoint: '【法第1条の3本柱】①災害防止のための規制（製造・貯蔵・販売・移動・消費・容器）、②自主保安活動の促進（民間事業者・KHK）、③公共の安全の確保。',
+        explanation: '高圧ガス保安法第1条は、「規制」と「自主保安活動の促進」の両輪によって高圧ガスによる災害を防止し、「公共の安全を確保すること」を目的としています。経済的利益の保護や価格規制は目的ではありません。'
+      },
+      {
+        id: 'Q02',
+        topic: 'purpose',
+        question: '高圧ガス保安法第1条の目的を達成するために同法が規制の対象としている行為の組み合わせとして、誤っているものはどれか。',
+        choices: [
+          '高圧ガスの製造、貯蔵、販売及び移動',
+          '高圧ガスの消費及び廃棄',
+          '高圧ガスを充填する容器の製造及び取扱',
+          '高圧ガスの輸入価格の決定及び輸出数量の割当'
+        ],
+        answerIndex: 3,
+        oxStatement: '高圧ガス保安法では、高圧ガスの製造・貯蔵・販売・移動・消費・廃棄および容器の製造・取扱が規制対象とされている。',
+        oxAnswer: true,
+        keyPoint: '【規制対象行為】製造・貯蔵・販売・移動・その他の取扱（輸入・廃棄等）・消費・容器の製造及び取扱。',
+        explanation: '高圧ガス保安法は保安・安全確保のための法律であり、輸入価格の決定や輸出数量の割当といった経済統制は規定していません。'
+      },
+      {
+        id: 'Q03',
+        topic: 'purpose',
+        question: '高圧ガス保安法における「自主保安の促進」に関する記述として、正しいものはどれか。',
+        choices: [
+          '法の目的には、民間事業者および高圧ガス保安協会による高圧ガスの保安に関する自主的な活動の促進が含まれている。',
+          '自主保安活動は第一種製造者のみに義務付けられており、販売事業者や第二種貯蔵所の所有者には適用されない。',
+          '民間事業者が自主保安計画を策定した場合、法第1条に基づく公共の安全確保の規制はすべて免除される。',
+          '高圧ガス保安協会は、高圧ガスの販売価格の査定のみを行う営利法人として規定されている。'
+        ],
+        answerIndex: 0,
+        oxStatement: '高圧ガス保安法では、国や都道府県による規制とあわせて、民間事業者や高圧ガス保安協会（KHK）による自主的な保安活動の促進が重視されている。',
+        oxAnswer: true,
+        keyPoint: '高圧ガス保安協会（KHK）は自主保安の促進や検査・教育等の中核機関として法に位置づけられています。',
+        explanation: '法規制だけでなく、事業者自身とKHKによる自主保安活動の促進が第1条に明記されています。自主保安を行っても法規制が免除されるわけではありません。'
+      },
+
+      // --- ①-2 高圧ガスの定義（圧力・温度基準） ---
+      {
+        id: 'Q04',
+        topic: 'definition',
+        question: '高圧ガス保安法で定める「高圧ガス」に該当する圧縮ガス（アセチレンガスを除く）の圧力および温度の基準として、正しいものはどれか。',
+        choices: [
+          '常用の温度において圧力が 1MPa 以上となるもの、または温度 35℃ において圧力が 1MPa 以上となるもの',
+          '常用の温度において圧力が 0.2MPa 以上となるもの、または温度 35℃ において圧力が 0.2MPa 以上となるもの',
+          '常用の温度において圧力が 1MPa を超えるもの、または温度 40℃ において圧力が 1MPa 以上となるもの',
+          '常用の温度において圧力が 0.5MPa 以上となるもの、または温度 15℃ において圧力が 0.5MPa 以上となるもの'
+        ],
+        answerIndex: 0,
+        oxStatement: '圧縮ガス（アセチレンガスを除く）は、常用の温度で圧力が1MPa以上となるもの、または温度35℃において圧力が1MPa以上となるものが「高圧ガス」に該当する。',
+        oxAnswer: true,
+        keyPoint: '【圧縮ガス（アセチレン除く）】基準圧力：1MPa以上、基準温度：常用または35℃。（※すべてゲージ圧力）',
+        explanation: '圧縮ガス（アセチレンを除く）は「常用の温度で1MPa以上」または「35℃で1MPa以上」で高圧ガスとなります。なお、法における圧力はすべてゲージ圧力です。'
+      },
+      {
+        id: 'Q05',
+        topic: 'definition',
+        question: '高圧ガス保安法で定める「高圧ガス」に該当する液化ガス（シアン化水素・ブロムメチル・酸化エチレンを除く）の基準として、正しいものはどれか。',
+        choices: [
+          '常用の温度において圧力が 0.2MPa 以上となるもの、または圧力が 0.2MPa となる場合の温度が 35℃ 以下であるもの',
+          '常用の温度において圧力が 1MPa 以上となるもの、または圧力が 1MPa となる場合の温度が 35℃ 以下であるもの',
+          '常用の温度において圧力が 0.2MPa 以上となるもの、または圧力が 0.2MPa となる場合の温度が 40℃ 以上であるもの',
+          '常用の温度において圧力が 0MPa を超えるもの、または温度 15℃ において圧力が 0.2MPa 以上となるもの'
+        ],
+        answerIndex: 0,
+        oxStatement: '液化ガスは、常用の温度において圧力が0.2MPa以上となるもの、または圧力が0.2MPaとなる場合の温度が35℃以下であるものが「高圧ガス」に該当する。',
+        oxAnswer: true,
+        keyPoint: '【液化ガス】基準圧力：0.2MPa以上、または0.2MPaとなる温度が35℃以下（＝35℃で0.2MPa以上になるもの）。',
+        explanation: '液化ガスは圧縮ガス（1MPa）よりも低い「0.2MPa以上」が基準です。また、「圧力が0.2MPaとなる場合の温度が35℃以下」であるものも高圧ガスとなります。'
+      },
+      {
+        id: 'Q06',
+        topic: 'definition',
+        question: '圧縮アセチレンガスが高圧ガス保安法上の「高圧ガス」に該当する基準として、正しいものはどれか。',
+        choices: [
+          '常用の温度において圧力が 0.2MPa 以上となるもの、または温度 15℃ において圧力が 0MPa を超えるもの',
+          '常用の温度において圧力が 1MPa 以上となるもの、または温度 35℃ において圧力が 1MPa 以上となるもの',
+          '常用の温度において圧力が 0.2MPa 以上となるもの、または温度 35℃ において圧力が 0.2MPa 以上となるもの',
+          '常用の温度において圧力が 0.1MPa 以上となるもの、または温度 20℃ において圧力が 0.1MPa 以上となるもの'
+        ],
+        answerIndex: 0,
+        oxStatement: '圧縮アセチレンガスは自己分解爆発の危険があるため、常用の温度で圧力0.2MPa以上、または温度15℃で圧力0MPaを超えるものが「高圧ガス」と定義されている。',
+        oxAnswer: true,
+        keyPoint: '【圧縮アセチレンガス】常用で0.2MPa以上、または15℃で0MPa超（大気圧超）。温度が「15℃」である点に注意！',
+        explanation: 'アセチレンは不安定で自己分解爆発の危険が高いため、他の圧縮ガス（1MPa・35℃）より厳しい「常用で0.2MPa以上、または15℃で0MPa超」という基準が設けられています。'
+      },
+      {
+        id: 'Q07',
+        topic: 'definition',
+        question: '次のガスのうち、高圧ガス保安法上の「高圧ガス」に該当しないものはどれか。（圧力はすべてゲージ圧力とする）',
+        choices: [
+          '温度 35℃ において圧力が 0.8MPa である圧縮窒素ガス（常用の温度においても 1MPa 未満）',
+          '温度 35℃ において圧力が 0.1MPa である圧縮アセチレンガス',
+          '常用の温度において圧力が 0.3MPa である液化プロパンガス',
+          '圧力が 0.2MPa となる場合の温度が 30℃ である液化ブタンガス'
+        ],
+        answerIndex: 0,
+        oxStatement: '温度35℃で圧力が0.8MPaの圧縮空気は、1MPa未満であるため高圧ガス保安法上の「高圧ガス」には該当しない。',
+        oxAnswer: true,
+        keyPoint: '圧縮ガスは「1MPa以上」が基準なので、0.8MPaは高圧ガスではありません。アセチレンは15℃で0MPa超なら高圧ガス（35℃で0.1MPaなら15℃でも0MPa超）。',
+        explanation: '圧縮窒素ガスはアセチレン以外の圧縮ガスなので1MPa以上が基準です。35℃で0.8MPaであれば高圧ガスに該当しません。他の3つはいずれも高圧ガスに該当します。'
+      },
+      {
+        id: 'Q08',
+        topic: 'definition',
+        question: '液化シアン化水素、液化ブロムメチル及び液化酸化エチレンが高圧ガスに該当する基準として、正しいものはどれか。',
+        choices: [
+          '常用の温度において圧力が 0MPa を超えるもの、または温度 35℃ において圧力が 0MPa を超えるもの',
+          '常用の温度において圧力が 0.2MPa 以上となるもの、または温度 35℃ において圧力が 0.2MPa 以上となるもの',
+          '常用の温度において圧力が 1MPa 以上となるもの、または温度 15℃ において圧力が 0MPa を超えるもの',
+          '常用の温度において圧力が 0.5MPa 以上となるもの、または温度 40℃ において圧力が 0.5MPa 以上となるもの'
+        ],
+        answerIndex: 0,
+        oxStatement: '液化シアン化水素、液化ブロムメチル、液化酸化エチレンは毒性が極めて強いため、常用または35℃で圧力が0MPaを超えるものが「高圧ガス」となる。',
+        oxAnswer: true,
+        keyPoint: '【特別3種の液化ガス】シアン化水素・ブロムメチル・酸化エチレンは「常用または35℃で0MPa超」。',
+        explanation: 'これら3物質は毒性が極めて強く危険性が高いため、他の液化ガス（0.2MPa以上）とは別に「常用または35℃で0MPaを超えるもの」が高圧ガスと定められています。'
+      },
+
+      // --- ①-3 適用除外となる高圧ガス・設備 ---
+      {
+        id: 'Q09',
+        topic: 'exemption',
+        question: '高圧ガス保安法第3条により、原則として同法の「適用除外」となる高圧ガスとして、正しいものはどれか。',
+        choices: [
+          '高圧ボイラー及びその導管内における高圧ガス（蒸気）',
+          'LPガス販売所の容器置場に貯蔵されている充填容器内の液化石油ガス',
+          'タンクローリーにより道路を移動中の液化窒素',
+          '一般家庭に供給するために消費設備に配管接続されたLPガス'
+        ],
+        answerIndex: 0,
+        oxStatement: '高圧ボイラー及びその導管内における高圧ガスは、労働安全衛生法や電気事業法等の他法令で規制されるため、高圧ガス保安法の適用除外となっている。',
+        oxAnswer: true,
+        keyPoint: '【適用除外の代表例】①高圧ボイラー・導管内の蒸気、②鉄道車両のエアコン、③船舶安全法の船舶内、④鉱山保安法の鉱山内、⑤航空機内、⑥原子炉内など。',
+        explanation: '高圧ボイラーやその導管内の高圧ガスは、他の保安法令（労働安全衛生法等）によって安全が確保されるため、高圧ガス保安法の適用除外とされています。'
+      },
+      {
+        id: 'Q10',
+        topic: 'exemption',
+        question: '次のうち、高圧ガス保安法の「適用除外」とならないものはどれか。',
+        choices: [
+          '内容積 5L の溶接容器に充填された液化石油ガス',
+          '鉄道車両に固定された容器内における高圧ガス（車両用エアコン等）',
+          '船舶安全法第2条第1項の規定の適用を受ける船舶内における高圧ガス',
+          '自動車のエアバッグを膨張させるためのガス発生器内における高圧ガス'
+        ],
+        answerIndex: 0,
+        oxStatement: '内容積1L以下の容器内の液化ガス（毒性ガス等を除く）は適用除外となるが、内容積5Lの容器内のLPガスは高圧ガス保安法（及び液石法）の適用を受ける。',
+        oxAnswer: true,
+        keyPoint: '【内容積1L以下の特例】内容積1L以下の容器内の液化ガス（一定の毒性ガス等を除く）は適用除外。1Lを超えるものは適用対象！',
+        explanation: '内容積1L以下の容器内の液化ガス（カセットボンベ等、一定のものを除く）は適用除外ですが、5Lの容器は1Lを超えているため適用除外となりません。'
+      },
+      {
+        id: 'Q11',
+        topic: 'exemption',
+        question: '高圧ガス保安法の適用除外に関する記述として、誤っているものはどれか。',
+        choices: [
+          '冷凍能力が 1日の冷凍能力 20トン 未満の冷凍設備内における高圧ガスは、すべての冷媒ガスについて高圧ガス保安法の適用が除外される。',
+          '灯火又は暖房の用に供する熱源として燃料を燃焼させるために使用する内容積 1L 以下の容器内の液化ガス（カセットコンロ用ボンベ等）は適用除外となる。',
+          '原子炉及びその附属設備内における高圧ガスは適用除外となる。',
+          '航空法第2条第1項に規定する航空機内における高圧ガスは適用除外となる。'
+        ],
+        answerIndex: 0,
+        oxStatement: '冷凍設備内における高圧ガスは、冷媒ガスの種類に応じた一定の冷凍能力（例：アンモニアやフルオロカーボン等の区分による基準値）未満のものが適用除外となる。',
+        oxAnswer: true,
+        keyPoint: '【冷凍設備の適用除外】一律20トン未満ではなく、冷媒ガスの種類（不活性フルオロカーボンか可燃性・毒性か等）により基準となる冷凍能力が異なります（例：3トン未満、5トン未満、20トン未満など）。',
+        explanation: '冷凍設備の適用除外基準は冷媒ガスの危険性に応じて異なり、すべてのガスで一律20トン未満ではありません（たとえばアンモニアや可燃性ガス等はより小さい値）。'
+      },
+      {
+        id: 'Q12',
+        topic: 'exemption',
+        question: '自動車装置における高圧ガス保安法の適用除外に関する記述として、正しいものはどれか。',
+        choices: [
+          '自動車のエアバッグを膨張させるためのガス発生器内における高圧ガスは、高圧ガス保安法の適用除外である。',
+          'LPガス自動車の燃料装置用容器内の液化石油ガスは、すべて高圧ガス保安法の適用除外である。',
+          '自動車用エアコンの冷媒ガスは、冷凍能力にかかわらずすべて高圧ガス保安法の製造許可が必要である。',
+          '自動車のタイヤに充填された空気は、圧力が 1MPa 以上であってもすべて高圧ガス保安法の貯蔵所許可が必要である。'
+        ],
+        answerIndex: 0,
+        oxStatement: '自動車のエアバッグ用ガス発生器内の高圧ガスや、自動車用エアコン内の高圧ガス（一定基準のもの）は、高圧ガス保安法の適用除外とされている。',
+        oxAnswer: true,
+        keyPoint: '自動車のエアバッグ用ガス発生器内の高圧ガスは政令で定める適用除外設備です。一方、LPガス自動車等の燃料容器は容器保安規則等の対象となります。',
+        explanation: '自動車のエアバッグ用ガス発生器内の高圧ガスは適用除外とされています。一方、LPガス自動車の燃料容器は適用除外ではありません。'
+      },
+
+      // --- ①-4 ガスの区分（可燃性・毒性・特殊・一種/二種） ---
+      {
+        id: 'Q13',
+        topic: 'classification',
+        question: '高圧ガス保安法における「特殊高圧ガス」に該当するガスの組み合わせとして、正しいものはどれか。',
+        choices: [
+          'アルシン、ジシラン、ジボラン、セレン化水素、ホスフィン、モノゲルマン、モノシラン',
+          'アンモニア、塩素、一酸化炭素、硫化水素、亜硫酸ガス、シアン化水素、ホスゲン',
+          'プロパン、ブタン、アセチレン、水素、メタン、エチレン、酸化エチレン',
+          'ヘリウム、ネオン、アルゴン、クリプトン、キセノン、ラドン、窒素'
+        ],
+        answerIndex: 0,
+        oxStatement: '特殊高圧ガスは、アルシン、ジシラン、ジボラン、セレン化水素、ホスフィン、モノゲルマン、モノシランの7種類である。',
+        oxAnswer: true,
+        keyPoint: '【特殊高圧ガス7種】半導体製造等に使われ、自然発火性や猛毒性を持つ7ガス。ゴロ合わせ例：「アルジ（アルシン・ジシラン）がジボ（ジボラン）ンとセレン（セレン化水素）のホス（ホスフィン）トにゲル（モノゲルマン）とシラン（モノシラン）」',
+        explanation: '特殊高圧ガスは7種類（アルシン、ジシラン、ジボラン、セレン化水素、ホスフィン、モノゲルマン、モノシラン）に限定列挙されています。貯蔵量にかかわらず消費の届出等が必要になるなど厳しく規制されます。'
+      },
+      {
+        id: 'Q14',
+        topic: 'classification',
+        question: '高圧ガス保安法における「第一種ガス」に該当するものの組み合わせとして、正しいものはどれか。',
+        choices: [
+          'ヘリウム、ネオン、アルゴン、クリプトン、キセノン、ラドン、窒素、二酸化炭素、フルオロカーボン（可燃性ガスを除く）、空気',
+          '酸素、水素、窒素、二酸化炭素、空気、プロパン、ブタン',
+          'ヘリウム、アルゴン、窒素、酸素、アンモニア、塩素',
+          'すべての不活性ガスおよびすべてのフルオロカーボン（可燃性のものを含む）'
+        ],
+        answerIndex: 0,
+        oxStatement: '第一種ガスには、希ガス（ヘリウム等）、窒素、二酸化炭素、空気、および可燃性ガスを除くフルオロカーボンが含まれる。酸素やLPガスは第二種ガスである。',
+        oxAnswer: true,
+        keyPoint: '【第一種ガス】希ガス6種＋窒素＋二酸化炭素＋空気＋不燃性フルオロカーボン。これ以外はすべて「第二種ガス」（酸素も第二種ガスである点に注意！）。',
+        explanation: '第一種ガスは危険性が比較的低い不活性ガス等です。「酸素」は支燃性があり危険性が高いため第一種ガスではなく第二種ガスに分類されます。また可燃性フルオロカーボンも第二種ガスです。'
+      },
+      {
+        id: 'Q15',
+        topic: 'classification',
+        question: '一般高圧ガス保安規則における「可燃性ガス」の定義（爆発限界基準）として、正しいものはどれか。',
+        choices: [
+          '爆発限界（空気と混合した場合の爆発限界）の下限が 10% 以下のもの、または爆発限界の上限と下限の差が 20% 以上のもの',
+          '爆発限界の下限が 20% 以下のもの、または爆発限界の上限と下限の差が 10% 以上のもの',
+          '爆発限界の下限が 5% 以下のもの、または爆発限界の上限が 50% 以上のもの',
+          '空気と混合して着火源を与えたときに燃焼するすべてのガス（爆発限界の数値基準はない）'
+        ],
+        answerIndex: 0,
+        oxStatement: '可燃性ガスは、アセチレン・水素・LPガス等の列挙ガスのほか、空気と混合した場合の爆発限界の下限が10%以下、または上限と下限の差が20%以上のものと定義されている。',
+        oxAnswer: true,
+        keyPoint: '【可燃性ガスの数値基準】爆発限界の「下限が10%以下」または「上限と下限の差が20%以上」。※アンモニア（15〜28%）も可燃性ガスです！',
+        explanation: '可燃性ガスは列挙されたガス（プロパン、ブタン、水素、アセチレン、アンモニア等）のほか、「爆発限界の下限が10%以下」または「上限と下限の差が20%以上」のものと定められています。'
+      },
+      {
+        id: 'Q16',
+        topic: 'classification',
+        question: '一般高圧ガス保安規則における「毒性ガス」および「特定不活性ガス」に関する記述として、正しいものはどれか。',
+        choices: [
+          '毒性ガスは、アンモニア、塩素等の列挙ガスのほか、じょ限量（許容濃度）が 100万分の200（200ppm）以下のものとして定められている。',
+          '特定不活性ガスとは、ヘリウム、アルゴンおよび窒素の3種類の総称である。',
+          '二酸化炭素は、高圧ガス保安法上の「毒性ガス」に分類される。',
+          'アンモニアは毒性ガスであるが、可燃性ガスには該当しない。'
+        ],
+        answerIndex: 0,
+        oxStatement: '毒性ガスは、アンモニア・塩素・一酸化炭素・硫化水素等の列挙ガスのほか、許容濃度（じょ限量）が200ppm以下のガスと定義されている。',
+        oxAnswer: true,
+        keyPoint: '【毒性ガス】許容濃度200ppm以下（アンモニア・塩素等）。【特定不活性ガス】不活性ガスのうち一定の燃焼性を持つフルオロカーボン（R32、R1234yf等）のこと。',
+        explanation: '毒性ガスは「じょ限量が200ppm以下」のガス等です。特定不活性ガスは微燃性冷媒（R32等）を指し、ヘリウム等ではありません。またアンモニアは「可燃性ガスかつ毒性ガス」の両方に該当します。'
+      },
+
+      // --- ②-1 製造の許可と届出（第一種・第二種製造者） ---
+      {
+        id: 'Q17',
+        topic: 'manufacturing',
+        question: '高圧ガスの「製造」の許可および届出に関する記述として、正しいものはどれか。',
+        choices: [
+          '圧縮、液化その他の方法で1日に処理することができるガスの容積が、原則として 100m³（第一種ガスは 300m³）以上である設備を使用して高圧ガスを製造しようとする者は、事業所ごとに都道府県知事等の許可を受けなければならない。',
+          '1日の処理能力が 100m³ 未満の設備で第二種ガスを製造しようとする者は、一切の手続き（許可も届出も）不要で自由に高圧ガスを製造できる。',
+          '第一種製造者の許可を受けた者は、事業開始の日の 20日前までに都道府県知事等に製造開始の届出を行わなければならない。',
+          '第二種製造者となるためには、あらかじめ経済産業大臣の許可を受けなければならない。'
+        ],
+        answerIndex: 0,
+        oxStatement: '1日の処理能力が100m³以上（第一種ガスのみの場合は300m³以上）の設備で高圧ガスを製造する者は「第一種製造者」となり、都道府県知事等の許可が必要である。',
+        oxAnswer: true,
+        keyPoint: '【第一種製造者（許可）】第二種ガス：100m³/日以上、第一種ガス：300m³/日以上。【第二種製造者（届出）】上記未満で製造する者（開始の日の20日前までに届出）。',
+        explanation: '1日の処理能力が100m³以上（第一種ガスは300m³以上）は「第一種製造者（都道府県知事等の許可）」、それ未満は「第二種製造者（事業開始の20日前までに都道府県知事等へ届出）」となります。'
+      },
+      {
+        id: 'Q18',
+        topic: 'manufacturing',
+        question: '高圧ガス保安法における「高圧ガスの製造」に該当する行為として、誤っているものはどれか。',
+        choices: [
+          '容器に充填された高圧ガスを、そのまま販売所の容器置場に保管すること',
+          '高圧ガスでないガスを圧縮機で加圧し、高圧ガスにすること',
+          '高圧ガスをさらに加圧して圧力を上昇させること',
+          '高圧ガスを容器に充填すること（充塡作業）'
+        ],
+        answerIndex: 0,
+        oxStatement: '容器に充填された高圧ガスをそのまま容器置場に保管することは「貯蔵」に該当し、「製造」には該当しない。',
+        oxAnswer: true,
+        keyPoint: '【製造の定義】①高圧ガスでないものを高圧ガスにすること、②高圧ガスをさらに高圧にすること、③高圧ガスを容器に充填すること、④気化・液化により高圧ガスにすること等。',
+        explanation: '高圧ガスを容器に充填する行為や加圧する行為は「製造」に該当しますが、すでに容器に入っているガスをそのまま保管する行為は「貯蔵」であり「製造」ではありません。'
+      },
+      {
+        id: 'Q19',
+        topic: 'manufacturing',
+        question: '第一種製造者が製造施設の位置、構造若しくは設備の変更の工事をしようとするときの手続きとして、正しいものはどれか。',
+        choices: [
+          '原則として、あらかじめ都道府県知事等の許可を受けなければならない（経済産業省令で定める軽微な変更の工事を除く）。',
+          '変更の工事完了後、30日以内に事後報告すればよい。',
+          'いかなる軽微な変更であっても、すべて事前に経済産業大臣の許可が必要である。',
+          '第二種製造者であれば、変更の工事に関する届出は一切不要である。'
+        ],
+        answerIndex: 0,
+        oxStatement: '第一種製造者が製造施設の位置・構造・設備の変更工事をするときは、軽微な変更の工事を除き、あらかじめ都道府県知事等の許可を受けなければならない。',
+        oxAnswer: true,
+        keyPoint: '【変更工事の手続き】原則：事前の「変更許可」（第一種製造者）／事前の「変更届出」（第二種製造者）。※軽微な変更工事は許可不要（完成後の届出等）。',
+        explanation: '第一種製造者の施設変更工事は原則として事前許可制です。ただし、保安上支障のない軽微な変更工事については許可が不要とされています。'
+      },
+      {
+        id: 'Q20',
+        topic: 'manufacturing',
+        question: '第二種製造者に関する記述として、正しいものはどれか。',
+        choices: [
+          '高圧ガスの製造を開始しようとするときは、事業所ごとに、製造開始の日の 20日前までに、製造する高圧ガスの種類、製造のための施設の位置・構造及び設備並びに製造の方法を記載した書面を添えて都道府県知事等に届け出なければならない。',
+          '第一種ガスのみを製造する場合、1日の処理能力が 500m³ であっても第二種製造者の届出で足りる。',
+          '第二種製造者には、製造施設の技術上の基準は一切適用されない。',
+          '第二種製造者が製造を廃止したときは、廃止の日の 20日前までに許可申請を行わなければならない。'
+        ],
+        answerIndex: 0,
+        oxStatement: '第二種製造者は、高圧ガスの製造開始の日の20日前までに、都道府県知事等へ製造事業の届出を行わなければならない。',
+        oxAnswer: true,
+        keyPoint: '【第二種製造者の届出期限】事業開始の日の「20日前まで」。※第一種ガスで500m³/日は300m³以上なので第一種製造者（許可）になります。',
+        explanation: '第二種製造者は製造開始の日の「20日前まで」に都道府県知事等へ届け出る必要があります。また、第二種製造者にも技術上の基準の遵守義務があります。'
+      },
+
+      // --- ②-2 貯蔵の区分と手続き（貯蔵所・0.15m³基準） ---
+      {
+        id: 'Q21',
+        topic: 'storage_type',
+        question: '「第一種貯蔵所」と「第二種貯蔵所」の区分に関する記述として、正しいものはどれか。',
+        choices: [
+          '第二種ガスを貯蔵する場合、貯蔵能力が 300m³ 以上であれば第一種貯蔵所（許可）、300m³ 未満であれば第二種貯蔵所（届出）となる。',
+          '第一種ガスを貯蔵する場合、貯蔵能力が 300m³ 以上であれば第一種貯蔵所（許可）、300m³ 未満であれば第二種貯蔵所（届出）となる。',
+          '第一種貯蔵所は都道府県知事等への届出で設置でき、第二種貯蔵所は都道府県知事等の許可が必要である。',
+          '貯蔵能力が 100m³ 以上であれば、ガスの種類にかかわらずすべて第一種貯蔵所となる。'
+        ],
+        answerIndex: 0,
+        oxStatement: '第一種貯蔵所の境界は、第二種ガスが「300m³以上」、第一種ガスが「1,000m³以上」であり、都道府県知事等の許可が必要である。',
+        oxAnswer: true,
+        keyPoint: '【貯蔵所の境界】第二種ガス（LPガス等）：300m³以上（液化ガスは3,000kg以上）／第一種ガス（窒素等）：1,000m³以上（液化ガスは10,000kg以上）。',
+        explanation: '製造（100m³ / 300m³）と貯蔵（300m³ / 1,000m³）の数値を取り違えないよう注意しましょう！第一種貯蔵所は「許可」、第二種貯蔵所は「届出」です。'
+      },
+      {
+        id: 'Q22',
+        topic: 'storage_type',
+        question: '高圧ガス保安法第15条に定める「貯蔵の方法に係る技術上の基準」が適用される最小の貯蔵量基準として、正しいものはどれか。',
+        choices: [
+          '容積が 0.15m³（液化ガスにあっては質量 1.5kg）を超える高圧ガスを貯蔵するとき',
+          '容積が 1.5m³（液化ガスにあっては質量 15kg）を超える高圧ガスを貯蔵するとき',
+          '容積が 15m³（液化ガスにあっては質量 150kg）を超える高圧ガスを貯蔵するとき',
+          '容積が 300m³（液化ガスにあっては質量 3,000kg）を超える高圧ガスを貯蔵するとき'
+        ],
+        answerIndex: 0,
+        oxStatement: '高圧ガス保安法における貯蔵の基準は、原則として容積0.15m³（液化ガスは1.5kg）を超える高圧ガスを貯蔵する場合に適用される。',
+        oxAnswer: true,
+        keyPoint: '【貯蔵基準の適用下限】0.15m³（液化ガスは1.5kg）超！※換算式（10kg＝1m³）と整合しています（1.5kg ÷ 10 ＝ 0.15m³）。',
+        explanation: '貯蔵の基準（温度40℃以下、転倒防止、警戒標など）は、0.15m³（液化ガス1.5kg）を超える貯蔵から適用されます。小容量の家庭用ボンベ1本（例：5kgや10kg）でも1.5kgを超えるため貯蔵基準の対象です。'
+      },
+      {
+        id: 'Q23',
+        topic: 'storage_type',
+        question: '第一種製造者が、その製造施設において製造した高圧ガスを、その許可を受けたところに従って貯蔵する場合の手続きとして、正しいものはどれか。',
+        choices: [
+          '貯蔵能力が 300m³ 以上（第二種ガス）であっても、改めて第一種貯蔵所の許可を受ける必要はない。',
+          '製造の許可とは別に、必ず第一種貯蔵所の設置許可を二重に取得しなければならない。',
+          '製造施設内の貯蔵であっても、貯蔵能力が 1,000m³ を超える場合は経済産業大臣の特別許可が必要である。',
+          '第一種製造者は、自社の製造施設内に高圧ガスを貯蔵することが法律で禁止されている。'
+        ],
+        answerIndex: 0,
+        oxStatement: '第一種製造者がその製造の許可を受けたところに従って高圧ガスを貯蔵するときは、別途、第一種貯蔵所の許可や第二種貯蔵所の届出を行う必要はない。',
+        oxAnswer: true,
+        keyPoint: '【重複許可の免除】第一種製造者の許可を受けた施設内で、その許可内容に従って貯蔵する場合は、貯蔵所の許可・届出は不要です（法第16条・第17条の2）。',
+        explanation: '第一種製造者の許可審査において貯蔵設備も含めて安全審査が行われているため、同一施設内で許可内容に従って貯蔵する場合は別途の貯蔵所許可・届出は不要です。'
+      },
+      {
+        id: 'Q24',
+        topic: 'storage_type',
+        question: '第二種貯蔵所を設置しようとする者の手続きとして、正しいものはどれか。',
+        choices: [
+          'あらかじめ、貯蔵所ごとに、貯蔵する高圧ガスの種類、貯蔵所の位置・構造及び設備並びに貯蔵の方法を記載した書面を添えて都道府県知事等に届け出なければならない。',
+          '貯蔵を開始した日から 30日以内に、事後届出を行えばよい。',
+          '第二種貯蔵所は貯蔵量が少ないため、都道府県知事等への届出も技術上の基準の遵守も一切不要である。',
+          'あらかじめ都道府県知事等の許可を受け、さらに完成検査に合格しなければ使用できない。'
+        ],
+        answerIndex: 0,
+        oxStatement: '第二種貯蔵所を設置しようとする者は、あらかじめ（事前に）都道府県知事等に届け出なければならない。',
+        oxAnswer: true,
+        keyPoint: '【第二種貯蔵所の手続き】「あらかじめ（事前）」都道府県知事等へ届出。※事後届出ではありません！',
+        explanation: '第二種貯蔵所の設置は「あらかじめ（事前）」の届出制です。許可や完成検査の対象（第一種貯蔵所）ではありませんが、技術上の基準の遵守義務はあります。'
+      },
+
+      // --- ②-3 貯蔵の方法・容器置場・貯蔵量換算 ---
+      {
+        id: 'Q25',
+        topic: 'storage_method',
+        question: '貯蔵能力や貯蔵量の算定において、液化ガス（質量）を気体の容積（m³）に換算する基準として、正しいものはどれか。',
+        choices: [
+          '液化ガスの質量 10kg をもって容積 1m³ とみなす。',
+          '液化ガスの質量 1kg をもって容積 1m³ とみなす。',
+          '液化ガスの質量 100kg をもって容積 1m³ とみなす。',
+          '液化ガスの質量 250kg をもって容積 1m³ とみなす。'
+        ],
+        answerIndex: 0,
+        oxStatement: '高圧ガス保安法における貯蔵量の算定では、液化ガス10kgを容積1m³として換算する。',
+        oxAnswer: true,
+        keyPoint: '【換算の黄金ルール】液化ガス 10kg ＝ 1m³！（例：LPガス 3,000kg ÷ 10 ＝ 300m³ → 第一種貯蔵所）。',
+        explanation: '法律上の貯蔵量換算では「液化ガス 10kg ＝ 1m³」と定められています。実際の気化体積（約250倍）と混同しないよう注意してください。'
+      },
+      {
+        id: 'Q26',
+        topic: 'storage_method',
+        question: 'LPガス（第二種ガス）の充填容器 50kg 容器を 60本 貯蔵することができる容器置場について、貯蔵量換算と貯蔵所の区分の組み合わせとして正しいものはどれか。',
+        choices: [
+          '換算貯蔵量は 300m³ となり、第一種貯蔵所に該当する（都道府県知事等の許可が必要）。',
+          '換算貯蔵量は 300m³ となり、第二種貯蔵所に該当する（都道府県知事等への届出が必要）。',
+          '換算貯蔵量は 30m³ となり、第二種貯蔵所に該当する（都道府県知事等への届出が必要）。',
+          '換算貯蔵量は 3,000m³ となり、第一種製造者の許可が必要である。'
+        ],
+        answerIndex: 0,
+        oxStatement: '50kg容器×60本＝3,000kgであり、10kg＝1m³で換算すると300m³となるため、第一種貯蔵所（300m³以上）に該当する。',
+        oxAnswer: true,
+        keyPoint: '【計算ステップ】①総質量：50kg × 60本 ＝ 3,000kg。②体積換算：3,000kg ÷ 10 ＝ 300m³。③第二種ガスで300m³「以上」なので第一種貯蔵所！',
+        explanation: '50kg × 60本 ＝ 3,000kg。10kg＝1m³で換算すると300m³です。第二種ガスの第一種貯蔵所基準は「300m³以上」なので、ちょうど300m³は第一種貯蔵所（許可）となります。'
+      },
+      {
+        id: 'Q27',
+        topic: 'storage_method',
+        question: '容器置場における高圧ガスの貯蔵方法に係る技術上の基準として、誤っているものはどれか。',
+        choices: [
+          '充填容器と残ガス容器は、同じ容器置場内であれば特に区分せず混在させて置いてよい。',
+          '充填容器及び残ガス容器は、常に温度 40℃ 以下に保つこと。',
+          '充填容器及び残ガス容器（内容積 5L 以下のものを除く）には、転落、転倒等による衝撃及びバルブの損傷を防止する措置を講じ、かつ、粗暴な取扱いをしないこと。',
+          '容器置場の見やすい場所に警戒標を掲げること。'
+        ],
+        answerIndex: 0,
+        oxStatement: '容器置場においては、充填容器と残ガス容器は、それぞれ区分して置かなければならない。',
+        oxAnswer: true,
+        keyPoint: '【容器置場の4大基本ルール】①充填容器と残ガス容器の区分、②温度40℃以下保持、③転落・転倒・バルブ損傷防止（内容積5L超）、④警戒標の掲示。',
+        explanation: '充填容器（満タン）と残ガス容器（空・残ガスあり）を混在させると誤出荷や事故の原因となるため、それぞれ明確に区分して置くことが義務付けられています。'
+      },
+      {
+        id: 'Q28',
+        topic: 'storage_method',
+        question: '可燃性ガス（LPガス等）の容器置場の技術上の基準に関する記述として、正しいものはどれか。',
+        choices: [
+          '可燃性ガスの容器置場には、その規模に応じた適切な消火設備を適切な箇所に設けるとともに、漏えいしたガスが滞留しないような構造（通風・換気）としなければならない。',
+          '可燃性ガスは空気より軽いため、容器置場の床面付近の換気口はすべて密閉しなければならない。',
+          '容器置場の周囲 2m 以内であっても、喫煙や火気の使用は自由に行うことができる。',
+          '充填容器の温度が 40℃ を超えた場合は、直ちに直火で温めて圧力を安定させなければならない。'
+        ],
+        answerIndex: 0,
+        oxStatement: '可燃性ガスの容器置場には、消火設備を設けるとともに、ガスが漏えいしたときに滞留しないような構造としなければならない。',
+        oxAnswer: true,
+        keyPoint: '【可燃性ガス容器置場】①消火設備の設置、②ガスが滞留しない通風構造、③周囲2m以内の火気使用禁止・引火性/発火性物の置場禁止。',
+        explanation: '可燃性ガスの容器置場には消火設備の設置と、漏えいガスが滞留しない構造（特にLPガスは空気より重いため床面付近の通風確保）が必要です。また周囲2m以内は火気厳禁です。'
+      },
+
+      // --- ②-4 完成検査・保安検査の制度概要 ---
+      {
+        id: 'Q29',
+        topic: 'inspection',
+        question: '第一種製造者または第一種貯蔵所の所有者が、設置工事または一定の変更工事を完了したときに受けなければならない「完成検査」に関する記述として、正しいものはどれか。',
+        choices: [
+          '都道府県知事等、高圧ガス保安協会（KHK）または指定完成検査機関が行う完成検査を受け、技術上の基準に適合していると認められた後でなければ、これを使用してはならない。',
+          '完成検査は、施設の使用を開始してから 1年以内に受ければよい。',
+          '第二種製造者および第二種貯蔵所についても、すべて設置工事完了後に完成検査を受けなければならない。',
+          '高圧ガス保安協会または指定完成検査機関の完成検査に合格した場合でも、都道府県知事等への合格の届出は不要である。'
+        ],
+        answerIndex: 0,
+        oxStatement: '第一種製造者や第一種貯蔵所の設置・変更工事完了後は、都道府県知事等・KHK・指定完成検査機関の完成検査に合格した後でなければ使用できない。',
+        oxAnswer: true,
+        keyPoint: '【完成検査】対象：第一種製造者・第一種貯蔵所（許可対象）。実施者：都道府県知事等、KHK、指定完成検査機関。合格前使用禁止！（※KHK等の検査合格時は知事等への届出が必要）',
+        explanation: '完成検査は許可対象である「第一種製造者」と「第一種貯蔵所」に課せられる使用前検査です。第二種製造者・第二種貯蔵所は完成検査の対象外です。'
+      },
+      {
+        id: 'Q30',
+        topic: 'inspection',
+        question: '高圧ガス保安法第35条に定める「保安検査」に関する記述として、正しいものはどれか。',
+        choices: [
+          '第一種製造者は、高圧ガスの爆発その他災害が発生するおそれがある製造施設（特定施設）について、経済産業省令で定める期間ごとに、都道府県知事等、高圧ガス保安協会または指定保安検査機関が行う保安検査を受けなければならない。',
+          '保安検査は、すべての第二種貯蔵所に対して毎年実施が義務付けられている。',
+          '保安検査は、施設を新設したときに 1回だけ受ける検査であり、定期的な受検義務はない。',
+          '保安検査を受けなければならない特定施設であっても、自主検査を行っていれば保安検査は永久に免除される。'
+        ],
+        answerIndex: 0,
+        oxStatement: '保安検査は、第一種製造者の特定施設について、一定の期間ごとに定期的に受ける義務がある検査である。',
+        oxAnswer: true,
+        keyPoint: '【保安検査（定期検査）】対象：第一種製造者の「特定施設」。実施者：都道府県知事等、KHK、指定保安検査機関。（※認定保安検査実施者は自ら検査可能）',
+        explanation: '完成検査が「工事完了時（使用前）」の検査であるのに対し、保安検査は第一種製造者の特定施設に対して「一定期間ごとに定期的」に行われる検査です。'
+      },
+      {
+        id: 'Q31',
+        topic: 'inspection',
+        question: '高圧ガス保安法における「完成検査」と「保安検査」の比較として、誤っているものはどれか。',
+        choices: [
+          '完成検査も保安検査も、ともに第二種貯蔵所の所有者に受検義務がある。',
+          '完成検査は、都道府県知事等のほか、高圧ガス保安協会または指定完成検査機関も実施することができる。',
+          '保安検査は、都道府県知事等のほか、高圧ガス保安協会または指定保安検査機関も実施することができる。',
+          '高圧ガス保安協会または指定検査機関の検査を受けた場合は、遅滞なくその旨を都道府県知事等に届け出なければならない。'
+        ],
+        answerIndex: 0,
+        oxStatement: '第二種貯蔵所の所有者は、完成検査および保安検査の受検義務の対象外である。',
+        oxAnswer: true,
+        keyPoint: '【検査対象外】第二種製造者および第二種貯蔵所（届出対象）は、完成検査も保安検査も義務付けられていません。',
+        explanation: '第二種貯蔵所は届出制であり、完成検査・保安検査の受検義務はありません。完成検査は第一種製造者・第一種貯蔵所、保安検査は第一種製造者の特定施設が対象です。'
+      },
+      {
+        id: 'Q32',
+        topic: 'inspection',
+        question: '第一種貯蔵所において、貯蔵施設の位置、構造または設備の変更工事（軽微な変更の工事を除く）を行った場合の手続きの流れとして、正しいものはどれか。',
+        choices: [
+          '①都道府県知事等の変更許可 → ②変更工事の実施 → ③完成検査の受検・合格 → ④変更後の施設の使用開始',
+          '①変更工事の実施 → ②変更後の施設の使用開始 → ③都道府県知事等への変更届出 → ④保安検査の受検',
+          '①都道府県知事等への事前届出 → ②変更工事の実施 → ③完成検査なしで直ちに使用開始',
+          '①高圧ガス保安協会への変更許可申請 → ②変更工事の実施 → ③都道府県知事等への使用開始届出'
+        ],
+        answerIndex: 0,
+        oxStatement: '第一種貯蔵所の重要な変更工事は、「変更許可」を受けた後に工事を行い、「完成検査」に合格してから使用を開始する。',
+        oxAnswer: true,
+        keyPoint: '【許可施設の変更フロー】変更許可（知事等）→ 工事 → 完成検査合格 → 使用開始。順序をしっかり押さえましょう。',
+        explanation: '第一種貯蔵所や第一種製造者の重要変更工事は、必ず「事前の変更許可」→「工事」→「完成検査合格」→「使用開始」の順で行います。'
+      }
+    ];
+
+    // =========================================================================
+    // 2. 永続ストレージ管理（localStorage）
+    // =========================================================================
+    const STORAGE_KEY = 'hpg_law_study_progress_v1';
+
+    function getDefaultState() {
+      const records = {};
+      QUESTIONS.forEach(q => {
+        records[q.id] = {
+          status: 'unlearned', // 'unlearned' | 'review' | 'mastered'
+          attempts: 0,
+          correctCount: 0,
+          streak: 0,
+          lastAnsweredAt: null
+        };
+      });
+      return {
+        records,
+        logs: [], // { timestamp, questionId, topic, mode, isCorrect }
+        studyDates: [] // ['2026-12-09', ...]
+      };
+    }
+
+    let appState = loadProgress();
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = getDefaultState();
+        // 新規問題が追加されても壊れないようマージ
+        const mergedRecords = { ...def.records, ...(parsed.records || {}) };
+        return {
+          records: mergedRecords,
+          logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+          studyDates: Array.isArray(parsed.studyDates) ? parsed.studyDates : []
+        };
+      } catch (e) {
+        console.error('Failed to load progress:', e);
+        return getDefaultState();
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Failed to save progress:', e);
+        showToast('ブラウザの保存容量上限により保存に失敗しました', 'error');
+      }
+    }
+
+    function getTodayString() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function recordAnswerResult(questionId, mode, isCorrect) {
+      const rec = appState.records[questionId];
+      if (!rec) return;
+
+      const nowIso = new Date().toISOString();
+      rec.attempts += 1;
+      rec.lastAnsweredAt = nowIso;
+
+      if (isCorrect) {
+        rec.correctCount += 1;
+        rec.streak += 1;
+        // 1回でも正解、または連続正解で習得済みに移行（要復習だった場合は連続2回または初回正解で柔軟に更新）
+        if (rec.status === 'unlearned' || rec.streak >= 2 || rec.status === 'review') {
+          rec.status = 'mastered';
+        }
+      } else {
+        rec.streak = 0;
+        rec.status = 'review';
+      }
+
+      const q = QUESTIONS.find(item => item.id === questionId);
+      appState.logs.unshift({
+        timestamp: nowIso,
+        questionId,
+        topic: q ? q.topic : '',
+        mode,
+        isCorrect
+      });
+      if (appState.logs.length > 100) {
+        appState.logs = appState.logs.slice(0, 100);
+      }
+
+      const today = getTodayString();
+      if (!appState.studyDates.includes(today)) {
+        appState.studyDates.push(today);
+        appState.studyDates.sort();
+      }
+
+      saveProgress();
+    }
+
+    function manualSetStatus(questionId, newStatus) {
+      if (!appState.records[questionId]) return;
+      appState.records[questionId].status = newStatus;
+      appState.records[questionId].lastAnsweredAt = new Date().toISOString();
+      saveProgress();
+      renderDashboard();
+      renderQuestionList();
+      if (currentStudyQueue.length > 0 && currentStudyQueue[currentIndex]?.id === questionId) {
+        renderStudyCard();
+      }
+    }
+
+    // =========================================================================
+    // 3. URLコピー機能 & トースト通知
+    // =========================================================================
+    function copyToolUrl() {
+      const url = window.location.href;
+      // iFrame環境等でも確実に動作する execCommand フォールバック優先実装
+      const tempInput = document.createElement('textarea');
+      tempInput.value = url;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999);
+
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (err) {
+        copied = false;
+      }
+      document.body.removeChild(tempInput);
+
+      if (copied) {
+        showToast('ツールのURLをクリップボードにコピーしました！', 'success');
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url)
+          .then(() => showToast('ツールのURLをクリップボードにコピーしました！', 'success'))
+          .catch(() => showToast('URLのコピーに失敗しました。アドレスバーからコピーしてください。', 'error'));
+      } else {
+        showToast('URLのコピーに失敗しました。アドレスバーからコピーしてください。', 'error');
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-slate-900 text-white border-emerald-500/40',
+        error: 'bg-rose-600 text-white border-rose-400',
+        info: 'bg-slate-800 text-white border-slate-700'
+      };
+      const icon = type === 'success'
+        ? '<svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>'
+        : '<svg class="w-4 h-4 text-brand-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-all duration-300 translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+      toast.innerHTML = `${icon}<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // =========================================================================
+    // 4. モーダル制御（alert/confirm代替）
+    // =========================================================================
+    function openModal(title, bodyHtml, actionsHtml) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      document.getElementById('modal-actions').innerHTML = actionsHtml;
+      const backdrop = document.getElementById('modal-backdrop');
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    function confirmResetProgress() {
+      openModal(
+        '学習進捗のリセット確認',
+        'これまでの回答履歴・習得ステータス・学習ログをすべて初期化します。この操作は元に戻せません。よろしいですか？',
+        `
+          <button onclick="closeModal()" class="px-4 py-2 text-xs sm:text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl cursor-pointer">キャンセル</button>
+          <button onclick="executeResetProgress()" class="px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl cursor-pointer">すべてリセットする</button>
+        `
+      );
+    }
+
+    function executeResetProgress() {
+      appState = getDefaultState();
+      saveProgress();
+      closeModal();
+      renderDashboard();
+      renderQuestionList();
+      showToast('学習進捗データを初期化しました', 'info');
+    }
+
+    function exportProgressData() {
+      const dataStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kouatsu_gas_law_progress_${getTodayString()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('学習進捗データをJSONファイルとして保存しました', 'success');
+    }
+
+    function importProgressData(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || typeof parsed.records !== 'object') {
+            throw new Error('Invalid format');
+          }
+          const def = getDefaultState();
+          appState = {
+            records: { ...def.records, ...parsed.records },
+            logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+            studyDates: Array.isArray(parsed.studyDates) ? parsed.studyDates : []
+          };
+          saveProgress();
+          renderDashboard();
+          renderQuestionList();
+          showToast('バックアップから学習進捗を復元しました！', 'success');
+        } catch (err) {
+          showToast('JSONファイルの形式が正しくありません', 'error');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 5. ナビゲーション・タブ切替
+    // =========================================================================
+    function switchTab(tabName) {
+      ['dashboard', 'study', 'reference', 'list'].forEach(name => {
+        const view = document.getElementById(`view-${name}`);
+        const btn = document.getElementById(`tab-${name}`);
+        if (name === tabName) {
+          view.classList.remove('hidden');
+          btn.classList.add('border-brand-600', 'text-brand-600');
+          btn.classList.remove('border-transparent', 'text-slate-500');
+        } else {
+          view.classList.add('hidden');
+          btn.classList.remove('border-brand-600', 'text-brand-600');
+          btn.classList.add('border-transparent', 'text-slate-500');
+        }
+      });
+
+      if (tabName === 'dashboard') renderDashboard();
+      if (tabName === 'study' && currentStudyQueue.length === 0) rebuildStudyQueue();
+      if (tabName === 'list') renderQuestionList();
+    }
+
+    // =========================================================================
+    // 6. ダッシュボード描画ロジック
+    // =========================================================================
+    function calculateStreakDays() {
+      const dates = appState.studyDates;
+      if (!dates || dates.length === 0) return 0;
+
+      const today = getTodayString();
+      const yesterdayDate = new Date();
+      yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+      const yesterday = `${yesterdayDate.getFullYear()}-${String(yesterdayDate.getMonth() + 1).padStart(2, '0')}-${String(yesterdayDate.getDate()).padStart(2, '0')}`;
+
+      const lastDate = dates[dates.length - 1];
+      if (lastDate !== today && lastDate !== yesterday) return 0;
+
+      let streak = 1;
+      for (let i = dates.length - 1; i > 0; i--) {
+        const curr = new Date(dates[i] + 'T00:00:00');
+        const prev = new Date(dates[i - 1] + 'T00:00:00');
+        const diffDays = Math.round((curr - prev) / (1000 * 60 * 60 * 24));
+        if (diffDays === 1) {
+          streak++;
+        } else if (diffDays > 1) {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function renderDashboard() {
+      const totalQ = QUESTIONS.length;
+      let mastered = 0;
+      let review = 0;
+      let unlearned = 0;
+      let totalAttempts = 0;
+      let totalCorrect = 0;
+
+      QUESTIONS.forEach(q => {
+        const r = appState.records[q.id];
+        if (r.status === 'mastered') mastered++;
+        else if (r.status === 'review') review++;
+        else unlearned++;
+
+        totalAttempts += r.attempts;
+        totalCorrect += r.correctCount;
+      });
+
+      const masteryRate = Math.round((mastered / totalQ) * 100);
+      const accuracyRate = totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
+
+      document.getElementById('kpi-mastery-rate').textContent = `${masteryRate}%`;
+      document.getElementById('kpi-mastery-count').textContent = `(${mastered} / ${totalQ}問)`;
+      document.getElementById('kpi-mastery-bar').style.width = `${masteryRate}%`;
+
+      document.getElementById('kpi-accuracy-rate').textContent = `${accuracyRate}%`;
+      document.getElementById('kpi-total-answers').textContent = `(全${totalAttempts}回答)`;
+      const accSub = document.getElementById('kpi-accuracy-sub');
+      if (totalAttempts === 0) {
+        accSub.textContent = '合格ライン目安：60%以上';
+        accSub.className = 'text-[11px] text-slate-400 mt-3';
+      } else if (accuracyRate >= 60) {
+        accSub.textContent = '合格基準（60%以上）をクリア中！';
+        accSub.className = 'text-[11px] text-emerald-600 font-semibold mt-3';
+      } else {
+        accSub.textContent = `合格基準60%まであと +${60 - accuracyRate}%`;
+        accSub.className = 'text-[11px] text-amber-600 font-medium mt-3';
+      }
+
+      document.getElementById('kpi-review-count').textContent = `${review}問`;
+      document.getElementById('kpi-unlearned-count').textContent = `未学習 ${unlearned}問`;
+
+      const streak = calculateStreakDays();
+      document.getElementById('kpi-streak-days').textContent = `${streak}日`;
+      const lastLog = appState.logs[0];
+      document.getElementById('kpi-last-studied').textContent = lastLog
+        ? `最終学習：${formatDateTime(lastLog.timestamp)}`
+        : '最終学習：まだ記録がありません';
+
+      // 分野別進捗描画
+      const topicContainer = document.getElementById('topic-progress-list');
+      topicContainer.innerHTML = TOPICS.map(t => {
+        const topicQs = QUESTIONS.filter(q => q.topic === t.id);
+        const count = topicQs.length;
+        const mCount = topicQs.filter(q => appState.records[q.id].status === 'mastered').length;
+        const rCount = topicQs.filter(q => appState.records[q.id].status === 'review').length;
+        const mPct = (mCount / count) * 100;
+        const rPct = (rCount / count) * 100;
+
+        return `
+          <div onclick="startStudySession('all', '${t.id}', 'quiz')" class="group p-3.5 rounded-xl border border-slate-200/80 hover:border-brand-300 hover:bg-brand-50/30 transition-all cursor-pointer">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="min-w-0">
+                <span class="text-[10px] font-semibold text-slate-400 block">${escapeHtml(t.category)}</span>
+                <span class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-brand-700 truncate block">${escapeHtml(t.name)}</span>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-xs font-bold text-slate-700">${mCount}/${count}問</span>
+                <span class="text-[11px] text-brand-600 font-semibold ml-1.5 opacity-0 group-hover:opacity-100 transition-opacity">演習 →</span>
+              </div>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden flex">
+              <div class="bg-emerald-500 h-full transition-all duration-500" style="width: ${mPct}%"></div>
+              <div class="bg-amber-400 h-full transition-all duration-500" style="width: ${rPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 直近の学習ログ描画
+      const logContainer = document.getElementById('activity-log-list');
+      if (appState.logs.length === 0) {
+        logContainer.innerHTML = `
+          <div class="text-center py-10 text-xs text-slate-400">
+            まだ学習履歴がありません。<br>「全問演習スタート」から学習を始めましょう！
+          </div>
+        `;
+      } else {
+        const modeLabel = { quiz: '四択', ox: '○×', flashcard: 'カード' };
+        logContainer.innerHTML = appState.logs.slice(0, 15).map(log => {
+          const topicObj = TOPICS.find(t => t.id === log.topic);
+          const badge = log.isCorrect
+            ? '<span class="px-2 py-0.5 text-[10px] font-bold rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">正解</span>'
+            : '<span class="px-2 py-0.5 text-[10px] font-bold rounded-md bg-rose-50 text-rose-700 border border-rose-200">誤答</span>';
+          return `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+              <div class="flex items-center gap-2 min-w-0">
+                ${badge}
+                <span class="font-bold text-slate-700 shrink-0">${escapeHtml(log.questionId)}</span>
+                <span class="text-slate-500 truncate">${escapeHtml(topicObj ? topicObj.name : '')}</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 text-[11px] text-slate-400">
+                <span class="px-1.5 py-0.5 bg-white rounded border border-slate-200 text-slate-500">${modeLabel[log.mode] || '演習'}</span>
+                <span>${formatShortTime(log.timestamp)}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // =========================================================================
+    // 7. 反復演習エンジン（四択・一問一答・フラッシュカード）
+    // =========================================================================
+    let currentStudyMode = 'quiz'; // 'quiz' | 'ox' | 'flashcard'
+    let currentStudyQueue = [];
+    let currentIndex = 0;
+    let hasAnsweredCurrent = false;
+    let selectedChoiceIdx = null;
+    let shuffledChoicesMap = {}; // questionId -> [{ text, originalIndex }]
+    let isCardFlipped = false;
+
+    function startStudySession(statusFilter, topicFilter, mode = 'quiz', specificQuestionId = null) {
+      document.getElementById('study-filter-status').value = statusFilter;
+      document.getElementById('study-filter-topic').value = topicFilter;
+      setStudyMode(mode, false);
+      rebuildStudyQueue(specificQuestionId);
+      switchTab('study');
+    }
+
+    function setStudyMode(mode, shouldRender = true) {
+      currentStudyMode = mode;
+      ['quiz', 'ox', 'flashcard'].forEach(m => {
+        const btn = document.getElementById(`mode-btn-${m}`);
+        if (m === mode) {
+          btn.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-brand-700 shadow-2xs transition-all cursor-pointer';
+        } else {
+          btn.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
+        }
+      });
+      hasAnsweredCurrent = false;
+      selectedChoiceIdx = null;
+      isCardFlipped = false;
+      if (shouldRender) renderStudyCard();
+    }
+
+    function rebuildStudyQueue(specificQuestionId = null) {
+      const statusFilter = document.getElementById('study-filter-status').value;
+      const topicFilter = document.getElementById('study-filter-topic').value;
+
+      let filtered = QUESTIONS.filter(q => {
+        const st = appState.records[q.id].status;
+        const statusOk =
+          statusFilter === 'all' ||
+          (statusFilter === 'weak' && (st === 'review' || st === 'unlearned')) ||
+          st === statusFilter;
+        const topicOk = topicFilter === 'all' || q.topic === topicFilter;
+        return statusOk && topicOk;
+      });
+
+      // 四択の選択肢を毎回シャッフルして位置暗記を防止
+      shuffledChoicesMap = {};
+      filtered.forEach(q => {
+        const mapped = q.choices.map((text, idx) => ({ text, originalIndex: idx }));
+        for (let i = mapped.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [mapped[i], mapped[j]] = [mapped[j], mapped[i]];
+        }
+        shuffledChoicesMap[q.id] = mapped;
+      });
+
+      currentStudyQueue = filtered;
+      currentIndex = 0;
+      if (specificQuestionId) {
+        const foundIdx = currentStudyQueue.findIndex(q => q.id === specificQuestionId);
+        if (foundIdx !== -1) currentIndex = foundIdx;
+      }
+
+      hasAnsweredCurrent = false;
+      selectedChoiceIdx = null;
+      isCardFlipped = false;
+      renderStudyCard();
+    }
+
+    function shuffleStudyQueue() {
+      for (let i = currentStudyQueue.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [currentStudyQueue[i], currentStudyQueue[j]] = [currentStudyQueue[j], currentStudyQueue[i]];
+      }
+      currentIndex = 0;
+      hasAnsweredCurrent = false;
+      selectedChoiceIdx = null;
+      isCardFlipped = false;
+      renderStudyCard();
+      showToast('出題順をシャッフルしました', 'info');
+    }
+
+    function renderStudyCard() {
+      const arena = document.getElementById('study-arena');
+
+      if (currentStudyQueue.length === 0) {
+        arena.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 border border-slate-200 text-center space-y-4">
+            <div class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">該当する問題がありません</h3>
+            <p class="text-xs sm:text-sm text-slate-500">選択中のフィルタ条件に一致する問題が0件です（すべて習得済みの可能性があります！）。</p>
+            <button onclick="startStudySession('all', 'all', currentStudyMode)" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold rounded-xl cursor-pointer">
+              全問題を表示する
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const q = currentStudyQueue[currentIndex];
+      const rec = appState.records[q.id];
+      const topicObj = TOPICS.find(t => t.id === q.topic);
+
+      const statusBadges = {
+        unlearned: '<span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-slate-100 text-slate-600">未学習</span>',
+        review: '<span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">要復習</span>',
+        mastered: '<span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800">習得済み</span>'
+      };
+
+      // 共通ヘッダー
+      const headerHtml = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 text-xs font-bold bg-brand-50 text-brand-700 rounded-lg">${q.id}</span>
+            <span class="text-xs font-medium text-slate-500">${escapeHtml(topicObj ? topicObj.name : '')}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            ${statusBadges[rec.status]}
+            <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">
+              ${currentIndex + 1} / ${currentStudyQueue.length}
+            </span>
+          </div>
+        </div>
+      `;
+
+      // フッターナビ（前へ・手動ステータス変更・次へ）
+      const footerHtml = `
+        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="prevQuestion()" ${currentIndex === 0 ? 'disabled' : ''} class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
+            ← 前の問題
+          </button>
+
+          <div class="flex items-center gap-1.5 text-xs">
+            <span class="text-slate-400 hidden sm:inline">習得マーク：</span>
+            <button onclick="manualSetStatus('${q.id}', 'review')" class="px-2.5 py-1.5 rounded-lg font-medium border transition-colors cursor-pointer ${rec.status === 'review' ? 'bg-amber-100 border-amber-300 text-amber-800' : 'bg-white border-slate-200 text-slate-600 hover:bg-amber-50'}">
+              要復習
+            </button>
+            <button onclick="manualSetStatus('${q.id}', 'mastered')" class="px-2.5 py-1.5 rounded-lg font-medium border transition-colors cursor-pointer ${rec.status === 'mastered' ? 'bg-emerald-100 border-emerald-300 text-emerald-800' : 'bg-white border-slate-200 text-slate-600 hover:bg-emerald-50'}">
+              習得済
+            </button>
+          </div>
+
+          <button onclick="nextQuestion()" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-brand-600 hover:bg-brand-700 text-white shadow-2xs transition-colors cursor-pointer">
+            ${currentIndex < currentStudyQueue.length - 1 ? '次の問題へ →' : '最初に戻る ↺'}
+          </button>
+        </div>
+      `;
+
+      // --- モードA: 四択問題 ---
+      if (currentStudyMode === 'quiz') {
+        const choices = shuffledChoicesMap[q.id] || q.choices.map((text, idx) => ({ text, originalIndex: idx }));
+        const labels = ['ア', 'イ', 'ウ', 'エ'];
+
+        const choicesHtml = choices.map((c, idx) => {
+          const isCorrectChoice = c.originalIndex === q.answerIndex;
+          const isSelected = selectedChoiceIdx === idx;
+
+          let btnStyle = 'border-slate-200 hover:border-brand-400 hover:bg-brand-50/40 text-slate-800';
+          let badgeStyle = 'bg-slate-100 text-slate-600';
+          let resultIcon = '';
+
+          if (hasAnsweredCurrent) {
+            if (isCorrectChoice) {
+              btnStyle = 'border-emerald-500 bg-emerald-50/80 text-emerald-950 ring-1 ring-emerald-500';
+              badgeStyle = 'bg-emerald-600 text-white';
+              resultIcon = '<span class="ml-auto text-xs font-bold text-emerald-700 shrink-0">○ 正解</span>';
+            } else if (isSelected) {
+              btnStyle = 'border-rose-500 bg-rose-50/80 text-rose-950 ring-1 ring-rose-500';
+              badgeStyle = 'bg-rose-600 text-white';
+              resultIcon = '<span class="ml-auto text-xs font-bold text-rose-700 shrink-0">× 選択</span>';
+            } else {
+              btnStyle = 'border-slate-200 opacity-60 text-slate-600';
+            }
+          }
+
+          return `
+            <button onclick="submitQuizChoice(${idx})" ${hasAnsweredCurrent ? 'disabled' : ''} class="w-full text-left p-3.5 sm:p-4 rounded-xl border transition-all flex items-start gap-3 ${btnStyle} ${hasAnsweredCurrent ? 'cursor-default' : 'cursor-pointer'}">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeStyle}">${labels[idx]}</span>
+              <span class="text-xs sm:text-sm leading-relaxed font-medium">${escapeHtml(c.text)}</span>
+              ${resultIcon}
+            </button>
+          `;
+        }).join('');
+
+        const explanationHtml = hasAnsweredCurrent ? renderExplanationBox(q, choices[selectedChoiceIdx]?.originalIndex === q.answerIndex) : '';
+
+        arena.innerHTML = `
+          <div class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200/90 shadow-xs space-y-5">
+            ${headerHtml}
+            <div class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">
+              ${escapeHtml(q.question)}
+            </div>
+            <div class="space-y-2.5">
+              ${choicesHtml}
+            </div>
+            ${explanationHtml}
+            ${footerHtml}
+          </div>
+        `;
+      }
+
+      // --- モードB: 一問一答（○×） ---
+      else if (currentStudyMode === 'ox') {
+        const isCorrectOx = selectedChoiceIdx === q.oxAnswer;
+        const oxButtonsHtml = `
+          <div class="grid grid-cols-2 gap-3 sm:gap-4 pt-2">
+            <button onclick="submitOxChoice(true)" ${hasAnsweredCurrent ? 'disabled' : ''} class="p-4 sm:p-5 rounded-2xl border-2 font-bold text-base sm:text-lg flex flex-col items-center justify-center gap-1 transition-all ${
+              !hasAnsweredCurrent
+                ? 'border-slate-200 hover:border-brand-500 hover:bg-brand-50/40 text-slate-800 cursor-pointer'
+                : q.oxAnswer === true
+                  ? 'border-emerald-500 bg-emerald-50 text-emerald-800'
+                  : selectedChoiceIdx === true
+                    ? 'border-rose-500 bg-rose-50 text-rose-800'
+                    : 'border-slate-200 opacity-50'
+            }">
+              <span class="text-2xl sm:text-3xl">○</span>
+              <span class="text-xs">正しい</span>
+            </button>
+            <button onclick="submitOxChoice(false)" ${hasAnsweredCurrent ? 'disabled' : ''} class="p-4 sm:p-5 rounded-2xl border-2 font-bold text-base sm:text-lg flex flex-col items-center justify-center gap-1 transition-all ${
+              !hasAnsweredCurrent
+                ? 'border-slate-200 hover:border-brand-500 hover:bg-brand-50/40 text-slate-800 cursor-pointer'
+                : q.oxAnswer === false
+                  ? 'border-emerald-500 bg-emerald-50 text-emerald-800'
+                  : selectedChoiceIdx === false
+                    ? 'border-rose-500 bg-rose-50 text-rose-800'
+                    : 'border-slate-200 opacity-50'
+            }">
+              <span class="text-2xl sm:text-3xl">×</span>
+              <span class="text-xs">誤り</span>
+            </button>
+          </div>
+        `;
+
+        const explanationHtml = hasAnsweredCurrent ? renderExplanationBox(q, isCorrectOx) : '';
+
+        arena.innerHTML = `
+          <div class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200/90 shadow-xs space-y-5">
+            ${headerHtml}
+            <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <span class="inline-block text-[11px] font-bold text-brand-700 mb-1.5">次の記述の正誤を判定してください</span>
+              <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">${escapeHtml(q.oxStatement)}</p>
+            </div>
+            ${oxButtonsHtml}
+            ${explanationHtml}
+            ${footerHtml}
+          </div>
+        `;
+      }
+
+      // --- モードC: 暗記フラッシュカード ---
+      else if (currentStudyMode === 'flashcard') {
+        const correctText = q.choices[q.answerIndex];
+        arena.innerHTML = `
+          <div class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200/90 shadow-xs space-y-5">
+            ${headerHtml}
+
+            <div onclick="toggleFlashcard()" class="cursor-pointer select-none min-h-[240px] sm:min-h-[260px] rounded-2xl border-2 ${isCardFlipped ? 'border-brand-400 bg-brand-50/30' : 'border-slate-200 bg-slate-50/70 hover:border-brand-300'} p-6 flex flex-col justify-between transition-all">
+              <div class="flex items-center justify-between text-xs font-semibold ${isCardFlipped ? 'text-brand-700' : 'text-slate-400'}">
+                <span>${isCardFlipped ? '【裏面】解答と条文ポイント' : '【表面】問題（タップで裏面を表示）'}</span>
+                <span class="inline-flex items-center gap-1">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                  カード反転
+                </span>
+              </div>
+
+              <div class="my-4">
+                ${
+                  !isCardFlipped
+                    ? `<p class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">${escapeHtml(q.question)}</p>`
+                    : `<div class="space-y-3">
+                        <div class="p-3 bg-white rounded-xl border border-brand-200 text-xs sm:text-sm font-bold text-brand-900 leading-relaxed">
+                          正解：${escapeHtml(correctText)}
+                        </div>
+                        <div class="p-3 bg-amber-50/90 rounded-xl border border-amber-200 text-xs text-amber-950 leading-relaxed">
+                          <strong>重要基準：</strong>${escapeHtml(q.keyPoint)}
+                        </div>
+                      </div>`
+                }
+              </div>
+
+              <div class="text-center text-[11px] text-slate-400">
+                ${isCardFlipped ? '自己評価ボタンを押すと学習進捗が自動記録されます' : 'クリックまたはタップして答えを確認'}
+              </div>
+            </div>
+
+            ${
+              isCardFlipped
+                ? `<div class="grid grid-cols-2 gap-3">
+                    <button onclick="submitFlashcardEval(false)" class="py-3 px-4 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm transition-colors cursor-pointer">
+                      まだ曖昧（要復習にする）
+                    </button>
+                    <button onclick="submitFlashcardEval(true)" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition-colors cursor-pointer">
+                      完璧に覚えた（習得済みにする）
+                    </button>
+                  </div>`
+                : ''
+            }
+
+            ${footerHtml}
+          </div>
+        `;
+      }
+    }
+
+    function renderExplanationBox(q, isCorrect) {
+      return `
+        <div class="rounded-2xl p-4 sm:p-5 border ${isCorrect ? 'bg-emerald-50/60 border-emerald-200' : 'bg-rose-50/60 border-rose-200'} space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold ${isCorrect ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+              ${isCorrect ? '正解！' : '不正解（要復習に登録しました）'}
+            </span>
+            <span class="text-xs font-semibold text-slate-600">解説と条文・数値基準</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${escapeHtml(q.explanation)}</p>
+          <div class="p-3 rounded-xl bg-white/90 border border-slate-200/80 text-xs text-slate-700 leading-relaxed">
+            <strong class="text-brand-700 block mb-0.5">重要ポイント整理：</strong>
+            ${escapeHtml(q.keyPoint)}
+          </div>
+        </div>
+      `;
+    }
+
+    function submitQuizChoice(choiceIdx) {
+      if (hasAnsweredCurrent) return;
+      const q = currentStudyQueue[currentIndex];
+      const choices = shuffledChoicesMap[q.id];
+      const isCorrect = choices[choiceIdx].originalIndex === q.answerIndex;
+
+      hasAnsweredCurrent = true;
+      selectedChoiceIdx = choiceIdx;
+      recordAnswerResult(q.id, 'quiz', isCorrect);
+      renderStudyCard();
+    }
+
+    function submitOxChoice(boolVal) {
+      if (hasAnsweredCurrent) return;
+      const q = currentStudyQueue[currentIndex];
+      const isCorrect = boolVal === q.oxAnswer;
+
+      hasAnsweredCurrent = true;
+      selectedChoiceIdx = boolVal;
+      recordAnswerResult(q.id, 'ox', isCorrect);
+      renderStudyCard();
+    }
+
+    function toggleFlashcard() {
+      isCardFlipped = !isCardFlipped;
+      renderStudyCard();
+    }
+
+    function submitFlashcardEval(isMastered) {
+      const q = currentStudyQueue[currentIndex];
+      recordAnswerResult(q.id, 'flashcard', isMastered);
+      showToast(isMastered ? '「習得済み」として記録しました' : '「要復習」として記録しました', isMastered ? 'success' : 'info');
+      nextQuestion();
+    }
+
+    function nextQuestion() {
+      if (currentStudyQueue.length === 0) return;
+      currentIndex = (currentIndex + 1) % currentStudyQueue.length;
+      hasAnsweredCurrent = false;
+      selectedChoiceIdx = null;
+      isCardFlipped = false;
+      renderStudyCard();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        hasAnsweredCurrent = false;
+        selectedChoiceIdx = null;
+        isCardFlipped = false;
+        renderStudyCard();
+      }
+    }
+
+    // =========================================================================
+    // 8. 全問題一覧ビュー描画
+    // =========================================================================
+    function renderQuestionList() {
+      const filter = document.getElementById('list-filter-status').value;
+      const container = document.getElementById('question-list-container');
+
+      const items = QUESTIONS.filter(q => {
+        const st = appState.records[q.id].status;
+        return filter === 'all' || st === filter;
+      });
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-xs sm:text-sm text-slate-400 border border-slate-200">該当する問題はありません。</div>`;
+        return;
+      }
+
+      const statusBadgeMap = {
+        unlearned: '<span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-slate-100 text-slate-600">未学習</span>',
+        review: '<span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-amber-100 text-amber-800">要復習</span>',
+        mastered: '<span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-emerald-100 text-emerald-800">習得済</span>'
+      };
+
+      container.innerHTML = items.map(q => {
+        const rec = appState.records[q.id];
+        const topicObj = TOPICS.find(t => t.id === q.topic);
+        const acc = rec.attempts > 0 ? `${Math.round((rec.correctCount / rec.attempts) * 100)}% (${rec.correctCount}/${rec.attempts})` : '未回答';
+
+        return `
+          <div onclick="startStudySession('all', 'all', 'quiz', '${q.id}')" class="bg-white rounded-xl p-4 border border-slate-200/80 hover:border-brand-400 hover:shadow-xs transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold text-brand-700">${q.id}</span>
+                ${statusBadgeMap[rec.status]}
+                <span class="text-[11px] text-slate-400">${escapeHtml(topicObj ? topicObj.name : '')}</span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-slate-800 line-clamp-2">${escapeHtml(q.question)}</p>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+              <span class="text-[11px] text-slate-500">正答率: <strong>${acc}</strong></span>
+              <span class="text-xs font-bold text-brand-600">解く →</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. ユーティリティ関数 & 初期化
+    // =========================================================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatDateTime(isoStr) {
+      try {
+        const d = new Date(isoStr);
+        return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      } catch {
+        return '';
+      }
+    }
+
+    function formatShortTime(isoStr) {
+      try {
+        const d = new Date(isoStr);
+        return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      } catch {
+        return '';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDashboard();
+      rebuildStudyQueue();
+      renderQuestionList();
+    });
+  </script>
+</body>
+</html>
