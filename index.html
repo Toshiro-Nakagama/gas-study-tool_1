@@ -25,15 +25,16 @@
     }
 
     /* ==========================================================================
-       ヘッダー（統一書式 ＋ トップのダッシュボードへ戻るリンク）
+       ヘッダー（ツール②と同じ鮮やかな「青」基調 ＋ トップへ戻るリンク）
        ========================================================================== */
     .app-header {
-      background-color: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #3b82f6 100%);
+      color: #ffffff;
+      border-bottom: 1px solid #1e40af;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.22);
     }
 
     .header-inner {
@@ -49,7 +50,7 @@
       gap: 8px;
       padding-bottom: 8px;
       margin-bottom: 8px;
-      border-bottom: 1px dashed #e2e8f0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.28);
       flex-wrap: wrap;
     }
 
@@ -70,27 +71,28 @@
       min-width: 220px;
     }
 
-    /* メインタイトル（19px / 700 / #0f172a） */
+    /* メインタイトル（19px / 700 / 白 #ffffff） */
     .main-title {
       margin: 0;
       font-size: 19px;
       font-weight: 700;
-      color: #0f172a;
+      color: #ffffff;
       line-height: 1.3;
+      text-shadow: 0 1px 2px rgba(15, 23, 42, 0.15);
     }
 
-    /* ツール名の右側の生成日時（ツール名より2サイズ小さい 13px / 薄いグレー #94a3b8） */
+    /* ツール名の右側の生成日時（13px / ツール名19pxより2サイズ小さい / 明るい青白系） */
     .generated-at {
       font-size: 13px;
       font-weight: 400;
-      color: #94a3b8;
+      color: rgba(255, 255, 255, 0.8);
       white-space: nowrap;
       letter-spacing: 0.01em;
     }
 
     .sub-caption {
       font-size: 12px;
-      color: #64748b;
+      color: #dbeafe;
       margin: 4px 0 8px 0;
     }
 
@@ -127,6 +129,29 @@
       background-color: #1d4ed8;
     }
 
+    /* 青ヘッダー上の白ガラス調ボタン */
+    .btn-header-glass {
+      background-color: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.38);
+      color: #ffffff;
+    }
+
+    .btn-header-glass:hover {
+      background-color: rgba(255, 255, 255, 0.26);
+    }
+
+    /* 青ヘッダー上の白強調ボタン（URLコピー・トップへ戻る） */
+    .btn-header-white {
+      background-color: #ffffff;
+      border-color: #ffffff;
+      color: #1d4ed8;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.15);
+    }
+
+    .btn-header-white:hover {
+      background-color: #eff6ff;
+    }
+
     .btn-top-back {
       background-color: #1e293b;
       border-color: #1e293b;
@@ -161,7 +186,7 @@
       min-height: 30px;
     }
 
-    /* タブバー */
+    /* 青ヘッダー用のタブバー */
     .tab-bar {
       display: flex;
       gap: 4px;
@@ -178,17 +203,25 @@
       padding: 10px 13px;
       font-size: 13px;
       font-weight: 600;
-      color: #64748b;
+      color: rgba(255, 255, 255, 0.78);
       background: transparent;
       border: none;
       border-bottom: 3px solid transparent;
       cursor: pointer;
       white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+    }
+
+    .tab-btn:hover {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.08);
     }
 
     .tab-btn.active {
-      color: #2563eb;
-      border-bottom-color: #2563eb;
+      color: #ffffff;
+      font-weight: 700;
+      border-bottom-color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.12);
     }
 
     /* ==========================================================================
@@ -556,30 +589,30 @@
   <!-- トースト通知 -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- ヘッダー -->
+  <!-- 鮮やかな「青」基調ヘッダー（ツール②と完全統一） -->
   <header class="app-header">
     <div class="header-inner">
       <!-- 上部ナビゲーション：「← トップのダッシュボードへ戻る」リンク -->
       <div class="top-nav-strip">
-        <button type="button" class="btn btn-top-back btn-sm" id="btn-header-top-back" onclick="navigateToTopDashboard()">
+        <button type="button" class="btn btn-header-white btn-sm" id="btn-header-top-back" onclick="navigateToTopDashboard()">
           ← トップのダッシュボードへ戻る
         </button>
         <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-          <span id="top-link-status-badge" style="font-size: 11px; color: #64748b;">戻り先URL: 未設定</span>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="openTopUrlConfigModal()" title="トップダッシュボードのURLを設定・変更">
+          <span id="top-link-status-badge" style="font-size: 11px; color: #dbeafe;">戻り先URL: 未設定</span>
+          <button type="button" class="btn btn-header-glass btn-sm" onclick="openTopUrlConfigModal()" title="トップダッシュボードのURLを設定・変更">
             ⚙️ 戻り先URL設定
           </button>
         </div>
       </div>
 
-      <!-- タイトル行（ツール名の右側に生成日時 2026/12/11 11:55:00 / 13px / #94a3b8） -->
+      <!-- タイトル行（ツール名の右側に生成日時 2026/12/11 20:24:00 / 13px / 明るい青白系） -->
       <div class="header-top-row">
         <div class="title-group">
           <h1 class="main-title">ツール①「高圧ガス販売主任者学習」</h1>
-          <span class="generated-at">2026/12/11 11:55:00</span>
+          <span class="generated-at">2026/12/11 20:24:00</span>
         </div>
         <div>
-          <button type="button" class="btn btn-primary btn-sm" onclick="copyToolUrl()">
+          <button type="button" class="btn btn-header-white btn-sm" onclick="copyToolUrl()">
             🔗 URLをコピー
           </button>
         </div>
@@ -734,6 +767,20 @@
           </div>
         </div>
       </div>
+
+      <!-- テキスト一括貼り付け登録 -->
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">📋 テキスト一括貼り付け登録</h2>
+        </div>
+        <p style="font-size: 12px; color: #475569; margin: 0 0 8px 0;">
+          1行1問で <code>単元名 | 問題文 | 正解選択肢1 | 誤答2 | 誤答3 | 誤答4 | 解説</code> の形式で貼り付けて一括追加できます。
+        </p>
+        <textarea id="bulk-paste-textarea" class="form-textarea" rows="5" placeholder="① 総則・定義・適用除外 | 圧縮ガスの圧力基準は？ | 1MPa以上 | 0.2MPa以上 | 0.5MPa以上 | 2MPa以上 | 常用または35℃で1MPa以上です。"></textarea>
+        <div style="margin-top: 8px;">
+          <button type="button" class="btn btn-emerald btn-sm" onclick="bulkImportFromText()">📥 一括貼り付けから追加する</button>
+        </div>
+      </div>
     </section>
 
     <!-- ======================================================================
@@ -784,7 +831,7 @@
       <div style="font-size: 12px; color: #475569;">
         <strong id="bottom-status-text" style="color: #0f172a;">ツール① 習得: 0 / 32問 (0%)</strong>
       </div>
-      <button type="button" class="btn btn-top-back btn-sm" onclick="navigateToTopDashboard()">
+      <button type="button" class="btn btn-primary btn-sm" onclick="navigateToTopDashboard()">
         ← トップのダッシュボードへ戻る
       </button>
     </div>
@@ -1219,9 +1266,9 @@
       {
         id: "t1_q24",
         subtopic: "② 製造・貯蔵・貯蔵所",
-        q: "「第二種貯蔵所」としてあらかじめ都道府県知事に届け出なければならない貯蔵能力の基準（一般ガス・LPガスの場合）として正しいものはどれか。",
+        q: "「第二種貯蔵所」としてあらかじめ都道府県知事に届け出なければならない貯蔵能力の基準に関する記述として正しいものはどれか。",
         choices: [
-          "貯蔵能力が300m³（3,000kg）以上の第一種貯蔵所には該当しないが、一定の基準（第一種ガス・酸素の場合は300m³以上3,000m³未満）に該当する貯蔵所（※一般ガスは300m³以上で即第一種貯蔵所）",
+          "第一種ガスおよび酸素について、貯蔵能力が300m³（液化ガスは3,000kg）以上3,000m³（30,000kg）未満の貯蔵所が該当する。",
           "貯蔵能力が10m³（100kg）以上300m³未満のすべての貯蔵所",
           "貯蔵能力が0.15m³超300m³未満のすべての貯蔵所",
           "貯蔵能力が50m³（500kg）以上300m³未満の貯蔵所"
@@ -1358,7 +1405,7 @@
        ========================================================================== */
     let appState = {
       questions: [],
-      progress: {}, // { qId: { streak: number, attempts: number, wrong: number, mastered: boolean } }
+      progress: {},
       lastStudied: "",
       studyDates: []
     };
@@ -1470,7 +1517,7 @@
       const backupInput = document.getElementById("backup-top-url-input");
       if (badge) {
         badge.textContent = savedUrl ? "戻り先URL: 登録済み" : "戻り先URL: 未設定";
-        badge.style.color = savedUrl ? "#059669" : "#64748b";
+        badge.style.color = savedUrl ? "#ffffff" : "#dbeafe";
         badge.style.fontWeight = savedUrl ? "700" : "400";
       }
       if (backupInput) {
@@ -1484,7 +1531,6 @@
         window.location.href = savedUrl;
         return;
       }
-      // 未設定の場合はその場でURL登録モーダルを開く
       openTopUrlConfigModal();
     }
 
@@ -1556,7 +1602,6 @@
       document.getElementById("bottom-status-text").textContent =
         `ツール① 習得: ${mastered} / ${total}問 (${rate}%)`;
 
-      // サブ単元別カード
       const subtopics = [...new Set(appState.questions.map((q) => q.subtopic))];
       const grid = document.getElementById("subtopic-progress-grid");
       grid.innerHTML = "";
@@ -1582,7 +1627,6 @@
         grid.appendChild(card);
       });
 
-      // 演習フィルター選択肢更新
       const unitSelect = document.getElementById("study-unit-filter");
       const currentVal = unitSelect.value;
       unitSelect.innerHTML = `<option value="ALL">すべての単元（全${total}問）</option>`;
@@ -1728,7 +1772,6 @@
           </div>
         `;
       } else {
-        // 暗記カード
         const correctText = item.choices[item.answerIndex];
         stage.innerHTML = `
           <div class="question-box">
@@ -1864,6 +1907,48 @@
       document.getElementById("add-c4").value = "";
       document.getElementById("add-explanation").value = "";
       showToast("新しい問題を追加しました");
+    }
+
+    function bulkImportFromText() {
+      const raw = (document.getElementById("bulk-paste-textarea")?.value || "").trim();
+      if (!raw) {
+        showToast("一括登録するテキストを入力してください");
+        return;
+      }
+      const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      let addedCount = 0;
+
+      lines.forEach((line, idx) => {
+        const parts = line.split("|").map((p) => p.trim());
+        if (parts.length >= 4) {
+          const [subtopic, q, c1, c2, c3, c4, explanation] = parts;
+          if (q && c1 && c2) {
+            appState.questions.push({
+              id: `t1_bulk_${Date.now()}_${idx}`,
+              subtopic: subtopic || "追加単元",
+              q,
+              choices: [c1, c2, c3 || "該当しない", c4 || "いずれも誤り"],
+              answerIndex: 0,
+              oxStatement: q,
+              oxAnswer: true,
+              explanation: explanation || "解説なし"
+            });
+            addedCount++;
+          }
+        }
+      });
+
+      if (addedCount === 0) {
+        showToast("書式に一致する行が見つかりませんでした（| 区切り）");
+        return;
+      }
+
+      saveState();
+      updateDashboardUI();
+      renderQuestionList();
+      rebuildStudyQueue();
+      document.getElementById("bulk-paste-textarea").value = "";
+      showToast(`${addedCount}問を一括追加しました`);
     }
 
     function exportProgressJson() {
